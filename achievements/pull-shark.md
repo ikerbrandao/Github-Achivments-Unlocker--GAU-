@@ -17,8 +17,9 @@ For each pull request (`--count N`, default 2):
 4. Delete the branch, wait `--sleep` seconds (default 3), repeat.
 
 ```bash
-scripts/gau.sh pull-shark            # base tier: 2 PRs
-scripts/gau.sh pull-shark --count 16 # bronze
+scripts/gau.sh pull-shark --repo YOUR_LOGIN/my-achievements            # base tier: 2 PRs
+scripts/gau.sh pull-shark --repo YOUR_LOGIN/my-achievements --count 16 # bronze
+scripts/gau.sh campaign init --repo YOUR_LOGIN/my-achievements --days 7  # or spread over a week
 ```
 
 ## Why stop at 16?

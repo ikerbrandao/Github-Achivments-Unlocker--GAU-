@@ -1,5 +1,5 @@
 {
-  "$comment": "Catalog of GitHub profile achievements. GitHub publishes no official list; thresholds come from community sources listed in 'sources'. Status values: automated (a GAU script does it), guided (the agent walks you through it; a human must act), unavailable (cannot be earned today).",
+  "$comment": "Catalog of GitHub profile achievements. GitHub publishes no official list; thresholds come from community sources listed in 'sources'. Status values: automated (a GAU script does it), guided (the agent walks you through it; a human must act), unavailable (cannot be earned today). Images: assets/badges/<id>[-bronze|-silver|-gold].png, from drknzz/GitHub-Achievements (MIT).",
   "updated": "2026-12-10",
   "achievements": [
     {
@@ -10,7 +10,8 @@
       "status": "automated",
       "script": "scripts/quickdraw.sh",
       "playbook": "achievements/quickdraw.md",
-      "needs": []
+      "needs": [],
+      "image": "assets/badges/quickdraw.png"
     },
     {
       "id": "yolo",
@@ -20,47 +21,101 @@
       "status": "automated",
       "script": "scripts/yolo.sh",
       "playbook": "achievements/yolo.md",
-      "needs": ["optional: a collaborator to request a review from"]
+      "needs": [
+        "optional: a collaborator to request a review from"
+      ],
+      "image": "assets/badges/yolo.png"
     },
     {
       "id": "pull-shark",
       "name": "Pull Shark",
       "how": "Have pull requests merged.",
-      "tiers": { "base": 2, "bronze": 16, "silver": 128, "gold": 1024 },
+      "tiers": {
+        "base": 2,
+        "bronze": 16,
+        "silver": 128,
+        "gold": 1024
+      },
       "status": "automated",
       "script": "scripts/pull-shark.sh",
       "automation_cap": 16,
       "playbook": "achievements/pull-shark.md",
-      "needs": []
+      "needs": [],
+      "image": "assets/badges/pull-shark.png",
+      "tier_images": {
+        "bronze": "assets/badges/pull-shark-bronze.png",
+        "silver": "assets/badges/pull-shark-silver.png",
+        "gold": "assets/badges/pull-shark-gold.png"
+      }
     },
     {
       "id": "pair-extraordinaire",
       "name": "Pair Extraordinaire",
       "how": "Co-author a merged pull request (Co-authored-by trailer).",
-      "tiers": { "base": 1, "bronze": 10, "silver": 24, "gold": 48 },
+      "tiers": {
+        "base": 1,
+        "bronze": 10,
+        "silver": 24,
+        "gold": 48
+      },
       "status": "automated",
       "script": "scripts/pair-extraordinaire.sh",
       "automation_cap": 10,
       "playbook": "achievements/pair-extraordinaire.md",
-      "needs": ["a real collaborator who agrees to be credited"]
+      "needs": [
+        "a real collaborator who agrees to be credited"
+      ],
+      "image": "assets/badges/pair-extraordinaire.png",
+      "tier_images": {
+        "bronze": "assets/badges/pair-extraordinaire-bronze.png",
+        "silver": "assets/badges/pair-extraordinaire-silver.png",
+        "gold": "assets/badges/pair-extraordinaire-gold.png"
+      }
     },
     {
       "id": "galaxy-brain",
       "name": "Galaxy Brain",
       "how": "Have answers marked as accepted in GitHub Discussions (Q&A categories).",
-      "tiers": { "base": 2, "bronze": 8, "silver": 16, "gold": 32 },
+      "tiers": {
+        "base": 2,
+        "bronze": 8,
+        "silver": 16,
+        "gold": 32
+      },
       "status": "guided",
       "playbook": "achievements/galaxy-brain.md",
-      "needs": ["answers you write and review yourself", "someone else accepting them"]
+      "needs": [
+        "answers you write and review yourself",
+        "someone else accepting them"
+      ],
+      "image": "assets/badges/galaxy-brain.png",
+      "tier_images": {
+        "bronze": "assets/badges/galaxy-brain-bronze.png",
+        "silver": "assets/badges/galaxy-brain-silver.png",
+        "gold": "assets/badges/galaxy-brain-gold.png"
+      }
     },
     {
       "id": "starstruck",
       "name": "Starstruck",
       "how": "Own a repository that reaches a number of stars.",
-      "tiers": { "base": 16, "bronze": 128, "silver": 512, "gold": 4096 },
+      "tiers": {
+        "base": 16,
+        "bronze": 128,
+        "silver": 512,
+        "gold": 4096
+      },
       "status": "guided",
       "playbook": "achievements/starstruck.md",
-      "needs": ["a project people want to star"]
+      "needs": [
+        "a project people want to star"
+      ],
+      "image": "assets/badges/starstruck.png",
+      "tier_images": {
+        "bronze": "assets/badges/starstruck-bronze.png",
+        "silver": "assets/badges/starstruck-silver.png",
+        "gold": "assets/badges/starstruck-gold.png"
+      }
     },
     {
       "id": "public-sponsor",
@@ -69,36 +124,68 @@
       "tiers": null,
       "status": "guided",
       "playbook": "achievements/public-sponsor.md",
-      "needs": ["a payment method (the smallest tier is usually US$1)"]
+      "needs": [
+        "a payment method (the smallest tier is usually US$1)"
+      ],
+      "image": "assets/badges/public-sponsor.png"
     },
     {
       "id": "finishing-touch",
       "name": "Finishing Touch",
       "how": "Author merged pull requests that improve GitHub's own UI quality.",
-      "tiers": { "base": 1, "bronze": 4, "silver": 16, "gold": 32 },
+      "tiers": {
+        "base": 1,
+        "bronze": 4,
+        "silver": 16,
+        "gold": 32
+      },
       "status": "unavailable",
       "playbook": "achievements/retired-and-secret.md",
-      "needs": ["access to GitHub's internal repositories"]
+      "needs": [
+        "access to GitHub's internal repositories"
+      ]
     },
     {
       "id": "heart-on-your-sleeve",
       "name": "Heart On Your Sleeve",
       "how": "React to something on GitHub with a ❤️ emoji.",
-      "tiers": { "base": 1, "bronze": 16, "silver": 128, "gold": null },
+      "tiers": {
+        "base": 1,
+        "bronze": 16,
+        "silver": 128,
+        "gold": null
+      },
       "status": "unavailable",
       "note": "Experimental. Disabled; briefly re-enabled by mistake on 2026-03-27 and removed again.",
       "playbook": "achievements/retired-and-secret.md",
-      "needs": []
+      "needs": [],
+      "image": "assets/badges/heart-on-your-sleeve.png",
+      "tier_images": {
+        "bronze": "assets/badges/heart-on-your-sleeve-bronze.png",
+        "silver": "assets/badges/heart-on-your-sleeve-silver.png",
+        "gold": "assets/badges/heart-on-your-sleeve-gold.png"
+      }
     },
     {
       "id": "open-sourcerer",
       "name": "Open Sourcerer",
       "how": "Have pull requests merged in multiple public repositories.",
-      "tiers": { "base": 1, "bronze": 8, "silver": 16, "gold": 64 },
+      "tiers": {
+        "base": 1,
+        "bronze": 8,
+        "silver": 16,
+        "gold": 64
+      },
       "status": "unavailable",
       "note": "Experimental. Disabled; briefly re-enabled by mistake on 2026-03-27 and removed again.",
       "playbook": "achievements/retired-and-secret.md",
-      "needs": []
+      "needs": [],
+      "image": "assets/badges/open-sourcerer.png",
+      "tier_images": {
+        "bronze": "assets/badges/open-sourcerer-bronze.png",
+        "silver": "assets/badges/open-sourcerer-silver.png",
+        "gold": "assets/badges/open-sourcerer-gold.png"
+      }
     },
     {
       "id": "arctic-code-vault-contributor",
@@ -108,7 +195,8 @@
       "status": "unavailable",
       "note": "Retired: one-time event.",
       "playbook": "achievements/retired-and-secret.md",
-      "needs": []
+      "needs": [],
+      "image": "assets/badges/arctic-code-vault-contributor.png"
     },
     {
       "id": "mars-2020-contributor",
@@ -118,7 +206,8 @@
       "status": "unavailable",
       "note": "Retired: one-time event.",
       "playbook": "achievements/retired-and-secret.md",
-      "needs": []
+      "needs": [],
+      "image": "assets/badges/mars-2020-contributor.png"
     },
     {
       "id": "proxima",
@@ -138,5 +227,10 @@
     "https://github.com/orgs/community/discussions/157912",
     "https://githubcity.blog/github-achievements/",
     "https://gh-achievements.vercel.app/achievements/"
-  ]
+  ],
+  "campaign": {
+    "script": "scripts/campaign.sh",
+    "default_days": 7,
+    "max_days": 30
+  }
 }

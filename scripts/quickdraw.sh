@@ -8,7 +8,7 @@ source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
 
 usage() {
   cat <<EOF
-Quickdraw — opens an issue in your sandbox repository and closes it at once.
+Quickdraw — opens an issue in your target repository and closes it at once.
 
 Usage: scripts/quickdraw.sh [flags]
 

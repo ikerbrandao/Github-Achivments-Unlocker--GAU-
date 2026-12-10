@@ -16,9 +16,9 @@
 5. Merge it immediately (squash), then delete the branch.
 
 ```bash
-scripts/gau.sh yolo
-# most reliable variant: a friend is a collaborator on the sandbox
-scripts/gau.sh yolo --reviewer their-login
+scripts/gau.sh yolo --repo YOUR_LOGIN/my-achievements
+# most reliable variant: a friend is a collaborator on your target repository
+scripts/gau.sh yolo --repo YOUR_LOGIN/my-achievements --reviewer their-login
 ```
 
 ## Gotchas

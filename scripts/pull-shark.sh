@@ -7,13 +7,13 @@
 # shellcheck source=scripts/lib.sh
 source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
 
-# Above this, merged PRs stop being a sandbox experiment and start looking like
+# Above this, merged PRs stop being an experiment and start looking like
 # spam. Higher tiers should come from real contributions.
 MAX_COUNT=16
 
 usage() {
   cat <<EOF
-Pull Shark — opens and merges N small pull requests in your sandbox repository.
+Pull Shark — opens and merges N small pull requests in your target repository.
 
 Usage: scripts/pull-shark.sh [--count N] [flags]
 

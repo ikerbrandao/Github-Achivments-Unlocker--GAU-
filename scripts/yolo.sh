@@ -13,13 +13,13 @@ source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
 
 usage() {
   cat <<EOF
-YOLO — opens a pull request in your sandbox repository and merges it with no review.
+YOLO — opens a pull request in your target repository and merges it with no review.
 
 Usage: scripts/yolo.sh [--reviewer LOGIN] [flags]
 
   --reviewer LOGIN  request a review from this collaborator first, then merge
                     before they answer (most reliable). The account must have
-                    accepted an invitation to collaborate on the sandbox repo.
+                    accepted an invitation to collaborate on the target repo.
                     Never create a second account for this: ask a friend.
 
 $(common_flags_help)

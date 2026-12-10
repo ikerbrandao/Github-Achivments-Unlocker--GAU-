@@ -45,7 +45,7 @@ else
   die "token lacks the 'repo' scope. Run: gh auth refresh --scopes repo"
 fi
 
-step "Sandbox repository"
+step "Target repository"
 if repo_exists; then
   ok "https://github.com/$(full_repo) exists (default branch: $(default_branch))"
   protected="$(gh api "repos/$(full_repo)/branches/$(default_branch)" --jq .protected 2>/dev/null || echo unknown)"
@@ -53,11 +53,11 @@ if repo_exists; then
     warn "the default branch is protected: YOLO and Pull Shark merges may be blocked"
   fi
 else
-  log "https://github.com/$(full_repo) does not exist yet: the first playbook will create it"
+  log "https://github.com/$(full_repo) does not exist yet. Create it at https://github.com/new, or the first playbook will create it"
 fi
 
 step "Profile"
 log "Make sure achievements are visible: https://github.com/settings/profile -> 'Show Achievements on my profile'"
 log "Your achievements page: https://github.com/$login?tab=achievements"
 
-printf '\n%sReady.%s Next: scripts/quickdraw.sh\n' "$C_GREEN" "$C_RESET" >&2
+printf '\n%sReady.%s Next: scripts/gau.sh campaign init --repo %s\n' "$C_GREEN" "$C_RESET" "$(full_repo)" >&2

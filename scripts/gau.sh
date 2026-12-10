@@ -14,12 +14,13 @@ GAU — GitHub Achievements Unlocker
 Usage: scripts/gau.sh <command> [flags]
 
 Commands:
-  preflight             read-only checks (tools, auth, sandbox repo)
+  preflight             read-only checks (tools, auth, target repo)
   quickdraw             close an issue within 5 minutes        -> Quickdraw
   yolo                  merge a PR without review              -> YOLO
   pull-shark            merge N pull requests (--count)        -> Pull Shark
   pair-extraordinaire   merge co-authored PRs (--coauthor)     -> Pair Extraordinaire
   starter               quickdraw + yolo + pull-shark, base tiers
+  campaign <sub>        spread everything over days: init | next | status | cron
   check [LOGIN]         list achievements on a profile
 
 Run 'scripts/gau.sh <command> --help' for the flags of each command.
@@ -28,7 +29,7 @@ EOF
 
 cmd="${1:-}"; [[ $# -gt 0 ]] && shift
 case "$cmd" in
-  preflight|quickdraw|yolo|pull-shark|pair-extraordinaire|check)
+  preflight|quickdraw|yolo|pull-shark|pair-extraordinaire|check|campaign)
     exec "$here/$cmd.sh" "$@" ;;
   starter)
     "$here/preflight.sh" "$@"

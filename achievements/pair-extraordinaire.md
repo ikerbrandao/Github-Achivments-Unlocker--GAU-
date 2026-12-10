@@ -18,8 +18,8 @@
 4. Squash-merge it with the same trailer in the merge commit.
 
 ```bash
-scripts/gau.sh pair-extraordinaire --coauthor their-login
-scripts/gau.sh pair-extraordinaire --coauthor "Their Name <their@email.com>"
+scripts/gau.sh pair-extraordinaire --repo YOUR_LOGIN/my-achievements --coauthor their-login
+scripts/gau.sh pair-extraordinaire --repo YOUR_LOGIN/my-achievements --coauthor "Their Name <their@email.com>"
 ```
 
 ## Gotchas

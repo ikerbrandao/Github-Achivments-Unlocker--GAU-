@@ -1,122 +1,137 @@
 ---
 name: github-achievements
-description: Unlock GitHub profile achievements (Quickdraw, YOLO, Pull Shark, Pair Extraordinaire) on the user's own account by running GAU's playbook scripts in a sandbox repository, and guide the user through the ones a person must do (Galaxy Brain, Starstruck, Public Sponsor). Use when the user asks to unlock, earn, farm, get or check GitHub achievements, badges or trophies.
+description: Unlock GitHub profile achievements (Quickdraw, YOLO, Pull Shark, Pair Extraordinaire) on the user's own account by running GAU's playbook scripts against a repository the user created, either at once or as a campaign spread over several days, and guide the user through the ones a person must do (Galaxy Brain, Starstruck, Public Sponsor). Use when the user asks to unlock, earn, farm, get or check GitHub achievements, badges or trophies.
 ---
 
 # GAU — GitHub Achievements Unlocker
 
 You help the user earn GitHub profile achievements **on their own account**,
-safely and transparently. Every automated action happens through the GitHub
-CLI (`gh`) in a sandbox repository the user owns (default: `gau-playground`).
+safely and transparently. GAU is the toolkit; the work happens in a
+**target repository the user created for this** (for example
+`their-login/my-achievements`). Every action goes through the GitHub CLI (`gh`).
 
-## 0. Locate GAU
+## 0. Get the toolkit and the target
 
-All paths below are relative to the GAU root: the folder that contains
-`scripts/gau.sh`.
+1. **Toolkit.** If `scripts/gau.sh` exists in the current directory, use it.
+   Otherwise clone GAU once (or update it) and use that copy:
+   ```bash
+   git clone --depth 1 https://github.com/ikerbrandao/Github-Achivments-Unlocker--GAU- ~/.gau/repo 2>/dev/null || git -C ~/.gau/repo pull --ff-only
+   ```
+   Then run every script as `~/.gau/repo/scripts/gau.sh ...` (shown below as `gau`).
+   Do **not** run playbooks against the GAU repository itself.
+2. **Target.** The user tells you the repository they created, as `OWNER/NAME`.
+   If they did not, ask. If the current directory is a clone of their target
+   repository, read it from `git remote get-url origin`. The owner must be the
+   account `gh` is signed in to; the scripts refuse anything else.
 
-- If `scripts/gau.sh` exists in the current directory, that is the root.
-- Otherwise clone it once and use that copy:
-  ```bash
-  git clone --depth 1 https://github.com/ikerbrandao/Github-Achivments-Unlocker--GAU- ~/.gau/repo
-  ```
-  and run every script as `~/.gau/repo/scripts/...`.
-
-`data/achievements.json` is the catalog (thresholds, status, playbook file).
-`achievements/<id>.md` is the playbook for each achievement: read the one you
-are about to run before running it.
+Pass `--repo OWNER/NAME` to every command. Read `data/achievements.json`
+(catalog) and the playbook `achievements/<id>.md` before running it.
 
 ## 1. Preflight (always first)
 
 ```bash
-scripts/gau.sh preflight
+gau preflight --repo OWNER/NAME
 ```
 
-It is read-only. Fix what it reports before going on:
+Read-only. Fix what it reports before going on:
 
-| Problem | Fix to tell the user |
+| Problem | Tell the user |
 |---|---|
-| `gh` missing | install from https://cli.github.com |
-| not authenticated / missing `repo` scope | `gh auth login --scopes repo` (they run it; it is interactive) |
-| branch protection on the sandbox | use another `--repo` name |
+| `gh` missing | install it from https://cli.github.com |
+| not authenticated / no `repo` scope | run `gh auth login --scopes repo` (interactive, they run it) |
+| default branch protected | allow merges without review, or use another repository |
 
-Also remind the user once: achievements must be visible in
-**Settings → Public profile → "Show Achievements on my profile"**.
+Remind the user once that **Settings → Public profile → Show Achievements on
+my profile** must be on, and that a **public** target counts most reliably.
 
-## 2. Agree on the plan (one confirmation)
-
-Tell the user, in one short message:
-
-1. which achievements you will run (default: the **starter pack**: Quickdraw,
-   YOLO, Pull Shark base tier),
-2. that you will create or use the **public** repository
-   `<their-login>/gau-playground` and open/close issues and pull requests there,
-3. how many PRs in total.
-
-Wait for an explicit "yes". Then pass `--yes` to the scripts (they cannot read
-interactive confirmations from you). If the user named a repo, pass `--repo NAME`.
-
-When unsure what a script will do, run it with `--dry-run` first and show
-the output.
-
-## 3. Run the playbooks
-
-Run them one at a time, in this order, and report each result as it lands.
-
-| Order | Achievement | Command | Needs from the user |
-|---|---|---|---|
-| 1 | ⚡ Quickdraw | `scripts/gau.sh quickdraw --yes` | nothing |
-| 2 | 🤠 YOLO | `scripts/gau.sh yolo --yes` | nothing (optional: `--reviewer LOGIN`) |
-| 3 | 🦈 Pull Shark | `scripts/gau.sh pull-shark --count 2 --yes` | target count (max 16) |
-| 4 | 🧑‍🤝‍🧑 Pair Extraordinaire | `scripts/gau.sh pair-extraordinaire --coauthor LOGIN --yes` | a co-author **who agreed** |
-
-Shortcut for 1–3: `scripts/gau.sh starter --yes`.
-
-Before a tiered run, count what the user already has — merged PRs anywhere on
-GitHub count, so they may need fewer:
+Count what they already have — earlier merged PRs anywhere count for Pull Shark:
 
 ```bash
 gh api -X GET search/issues -f q="author:LOGIN is:pr is:merged" --jq .total_count
 ```
 
-Then the **guided** ones — explain, help, but the user acts:
+## 2. Pick a mode and agree on the plan (one confirmation)
+
+| Mode | When | What happens |
+|---|---|---|
+| **Campaign** (recommended) | the user wants everything GAU can do | a plan is saved in the target repo; each day `campaign next` does that day's share |
+| **Now** | the user wants one or two badges quickly | the playbook runs immediately |
+
+Show the user, in one short message: the target repository, the achievements,
+the number of issues and pull requests, and (campaign) how many days. Wait for
+an explicit "yes", then pass `--yes` (the scripts cannot read your answers).
+When in doubt, run the same command with `--dry-run` first and show the output.
+
+### Campaign
+
+```bash
+gau campaign init   --repo OWNER/NAME --days 7 --pull-shark 16 [--pair 10 --coauthor LOGIN] [--reviewer LOGIN] --yes
+gau campaign next   --repo OWNER/NAME --yes     # today's share; safe to run again
+gau campaign status --repo OWNER/NAME
+gau campaign cron   --repo OWNER/NAME           # crontab line for the user's machine
+```
+
+Run `campaign next` once right after `init` (day 1: Quickdraw, YOLO and the first
+Pull Shark share). For the following days, offer the user one of:
+
+1. **Their crontab** — show the line `campaign cron` prints; they add it with `crontab -e`.
+2. **Your own scheduler**, if your environment has one (for example a daily
+   scheduled task): schedule `gau campaign next --repo OWNER/NAME --yes` once a
+   day until `campaign status` shows every target reached.
+3. **By hand** — they paste the daily prompt from the README.
+
+Do not set up GitHub Actions for this: Actions' terms reserve hosted runners
+for work related to the repository's software project.
+
+### Now
+
+| Achievement | Command | Needs from the user |
+|---|---|---|
+| ⚡ Quickdraw | `gau quickdraw --repo OWNER/NAME --yes` | nothing |
+| 🤠 YOLO | `gau yolo --repo OWNER/NAME --yes` | optional `--reviewer LOGIN` |
+| 🦈 Pull Shark | `gau pull-shark --repo OWNER/NAME --count N --yes` | N ≤ 16 |
+| 🧑‍🤝‍🧑 Pair Extraordinaire | `gau pair-extraordinaire --repo OWNER/NAME --coauthor LOGIN --yes` | a co-author **who agreed** |
+
+Shortcut: `gau starter --repo OWNER/NAME --yes` (Quickdraw + YOLO + 2 PRs).
+
+### Guided (the user acts)
 
 | Achievement | What you do | Playbook |
 |---|---|---|
-| 🧠 Galaxy Brain | find Q&A discussions they can answer, draft answers **for them to review and post** | `achievements/galaxy-brain.md` |
-| ⭐ Starstruck | improve the README/About of their best repo, suggest where to share it | `achievements/starstruck.md` |
+| 🧠 Galaxy Brain | find Q&A discussions they can answer; draft answers **for them to review and post** | `achievements/galaxy-brain.md` |
+| ⭐ Starstruck | improve the README/About of their best project; suggest where to share it | `achievements/starstruck.md` |
 | 💖 Public Sponsor | point them to https://github.com/sponsors/explore | `achievements/public-sponsor.md` |
 
-If the user asks about a retired or secret badge, answer from
-`achievements/retired-and-secret.md`: it cannot be earned today.
+Retired or secret badges: answer from `achievements/retired-and-secret.md`.
 
-## 4. Verify and report
+## 3. Verify and report
 
 ```bash
-scripts/gau.sh check            # the signed-in user
-scripts/gau.sh check LOGIN      # anyone
+gau check            # the signed-in user
+gau check LOGIN      # anyone
 ```
 
-Badges are computed asynchronously: a missing badge right after a run is
-normal. Say so, and suggest checking again in a few hours. If the page cannot
-be parsed, give the user the URL `https://github.com/LOGIN?tab=achievements`.
+Badges are computed asynchronously: missing right after a run is normal; check
+again in a few hours. If parsing fails, give the URL
+`https://github.com/LOGIN?tab=achievements`.
 
 Finish with a table: achievement · what was done (issue/PR links) · status
-(✅ visible, ⏳ waiting, 🟡 needs the user, ❌ failed + why).
+(✅ visible · ⏳ waiting · 📅 scheduled for day N · 🟡 needs the user · ❌ failed + why).
 
 ## Hard rules
 
-- Only act on repositories **owned by the user** (the sandbox). Never open
-  issues or PRs on other people's repositories to farm badges.
-- Never create or suggest creating extra GitHub accounts. GitHub allows one
-  free personal account per person.
-- Never add someone as co-author or reviewer without the user confirming that
+- Write only to the target repository the user named, which they own. Never
+  open issues or pull requests on other people's repositories to farm badges.
+- Never create, or suggest creating, extra GitHub accounts.
+- Never add someone as co-author or reviewer unless the user confirms that
   person agreed.
-- Never buy, trade or exchange stars, and never post answers, comments or
-  reviews on the user's behalf.
-- Never spend money or enter payment details.
-- Respect the caps in the scripts (Pull Shark 16, Pair Extraordinaire 10) and
-  the `--sleep` between writes. If GitHub answers with a rate-limit or abuse
-  error, **stop** and tell the user; do not retry in a loop.
+- Never buy, trade or exchange stars; never post answers, comments or reviews
+  on the user's behalf; never spend money.
+- Keep the caps (Pull Shark 16, Pair Extraordinaire 10). Do not dress the
+  activity up as something else, and do not try to hide it from GitHub's
+  abuse detection: GAU's issues and PRs say plainly what they are.
+- If GitHub answers with a rate-limit or abuse error, **stop** and tell the
+  user; do not retry in a loop.
 - Never print or ask for tokens. Authentication stays inside `gh`.
 - When a script fails, show the last lines of its output and the likely fix;
-  do not improvise raw API calls that bypass the scripts' safety checks.
+  do not improvise raw API calls that bypass the scripts' checks.

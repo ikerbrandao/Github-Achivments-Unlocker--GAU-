@@ -1,119 +1,141 @@
 <div align="center">
 
-# 🏆 GAU — GitHub Achievements Unlocker
+<img src="assets/badges/pull-shark-animated.gif" alt="Pull Shark" width="160">
 
-**Let your AI agent unlock GitHub profile achievements for you — safely, transparently, one playbook at a time.**
+# 🏆 GAU — GitHub Achievements Unlocker 🏆
+
+**Create a repository, paste one prompt, and let your AI agent unlock GitHub achievements for you —<br>spread over a week, in plain sight, on your own account.**
 
 [![CI](https://github.com/ikerbrandao/Github-Achivments-Unlocker--GAU-/actions/workflows/ci.yml/badge.svg)](https://github.com/ikerbrandao/Github-Achivments-Unlocker--GAU-/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-![Version](https://img.shields.io/badge/version-0.1.0-informational)
-![Achievements](https://img.shields.io/badge/automated-4%20achievements-brightgreen)
+![Version](https://img.shields.io/badge/version-0.2.0-informational)
+![Automated](https://img.shields.io/badge/automated-4%20achievements-brightgreen)
+![Works with](https://img.shields.io/badge/works%20with-Claude%20Code%20·%20Codex%20·%20Cursor%20·%20Gemini%20CLI-8A2BE2)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-ff69b4.svg)](CONTRIBUTING.md)
 
 **English** · [Português (Brasil)](README.pt-BR.md)
 
+<img src="assets/badges/quickdraw.png" width="56"> <img src="assets/badges/yolo.png" width="56"> <img src="assets/badges/pull-shark-bronze.png" width="56"> <img src="assets/badges/pair-extraordinaire-bronze.png" width="56"> <img src="assets/badges/galaxy-brain.png" width="56"> <img src="assets/badges/starstruck.png" width="56"> <img src="assets/badges/public-sponsor.png" width="56">
+
 </div>
 
----
+<br>
 
-GAU is an **agent skill** plus a set of small, tested **Bash playbooks**. You
-paste one prompt into an AI coding agent (Claude Code, Codex, Cursor, Gemini
-CLI…), and it runs the sequence of GitHub actions that ends in an achievement —
-in a sandbox repository **you own**, through the official GitHub CLI.
+## ⚙️ How it works
+
+<div align="center">
+
+| 1️⃣ You create a repository | 2️⃣ You paste a prompt | 3️⃣ Your agent does the rest |
+| :-: | :-: | :-: |
+| A new, empty repo on your account,<br>e.g. `you/my-achievements` | Copy one of the prompts below into<br>Claude Code, Codex, Cursor, Gemini CLI… | It uses **this** repo as its toolkit and<br>works **in yours**, a little every day |
+
+</div>
 
 ```mermaid
 flowchart LR
-    A[💬 Your prompt] --> B[🤖 AI agent]
-    B -->|reads| C[📜 SKILL.md]
-    C --> D[⚙️ scripts/gau.sh]
-    D -->|gh api| E[(🧪 your-login/gau-playground)]
-    E --> F[🏆 Achievement on your profile]
+    U[👤 you] -->|creates| T[(📦 you/my-achievements)]
+    U -->|pastes prompt| A[🤖 AI agent]
+    A -->|clones toolkit| G[🏆 GAU<br/>SKILL.md + scripts]
+    G -->|gh api, a share per day| T
+    T --> P[🎖️ achievements on your profile]
 ```
 
-## 🏅 Achievements
+GAU never touches its own repository or anyone else's: every issue and pull
+request lands in the repository **you** created, and each one says plainly that
+GAU made it.
 
-> **Legend:** 🟢 automated by GAU · 🟡 guided (the agent helps, you act) · 🔒 not earnable today
+<br>
+
+## 🎖️ Achievement list
+
+> Displaying achievements is optional: **Settings → Public profile → ✅ Show Achievements on my profile**.
 
 ### ✅ Unlocked by GAU
 
-| | Achievement | How it's earned | Tiers (base · 🥉 · 🥈 · 🥇) | GAU | Playbook |
-|---|---|---|---|---|---|
-| ⚡ | **Quickdraw** | Close an issue or PR within 5 minutes of opening it | single | 🟢 | [quickdraw.md](achievements/quickdraw.md) |
-| 🤠 | **YOLO** | Merge a pull request without a code review | single | 🟢 | [yolo.md](achievements/yolo.md) |
-| 🦈 | **Pull Shark** | Get pull requests merged | 2 · 16 · 128 · 1024 | 🟢 up to 🥉 | [pull-shark.md](achievements/pull-shark.md) |
-| 🧑‍🤝‍🧑 | **Pair Extraordinaire** | Co-author a merged pull request | 1 · 10 · 24 · 48 | 🟢 up to 🥉 ¹ | [pair-extraordinaire.md](achievements/pair-extraordinaire.md) |
+| Badge | Achievement | How to get it | Tiers | GAU |
+| :-: | :-: | :-: | :-: | :-: |
+| <img src="assets/badges/quickdraw.png" alt="Quickdraw" width="72"> | **Quickdraw** | Close an issue or a pull request within 5 minutes of opening it | <table><tr><th>Single tier</th></tr><tr><td align="center"><img src="assets/badges/quickdraw.png" width="48"></td></tr><tr><td align="center">1</td></tr></table> | 🟢 Automated |
+| <img src="assets/badges/yolo.png" alt="YOLO" width="72"> | **YOLO** | Merge a pull request without a code review | <table><tr><th>Single tier</th></tr><tr><td align="center"><img src="assets/badges/yolo.png" width="48"></td></tr><tr><td align="center">1</td></tr></table> | 🟢 Automated |
+| <img src="assets/badges/pull-shark.png" alt="Pull Shark" width="72"> | **Pull Shark** | Get pull requests merged | <table><tr><th>Default</th><th>🥉 Bronze</th><th>🥈 Silver</th><th>🥇 Gold</th></tr><tr><td align="center"><img src="assets/badges/pull-shark.png" width="48"></td><td align="center"><img src="assets/badges/pull-shark-bronze.png" width="48"></td><td align="center"><img src="assets/badges/pull-shark-silver.png" width="48"></td><td align="center"><img src="assets/badges/pull-shark-gold.png" width="48"></td></tr><tr><td align="center">2</td><td align="center">16</td><td align="center">128</td><td align="center">1024</td></tr></table> | 🟢 up to 🥉 Bronze |
+| <img src="assets/badges/pair-extraordinaire.png" alt="Pair Extraordinaire" width="72"> | **Pair Extraordinaire** | Co-author a merged pull request (with a friend who agreed) | <table><tr><th>Default</th><th>🥉 Bronze</th><th>🥈 Silver</th><th>🥇 Gold</th></tr><tr><td align="center"><img src="assets/badges/pair-extraordinaire.png" width="48"></td><td align="center"><img src="assets/badges/pair-extraordinaire-bronze.png" width="48"></td><td align="center"><img src="assets/badges/pair-extraordinaire-silver.png" width="48"></td><td align="center"><img src="assets/badges/pair-extraordinaire-gold.png" width="48"></td></tr><tr><td align="center">1</td><td align="center">10</td><td align="center">24</td><td align="center">48</td></tr></table> | 🟢 up to 🥉 Bronze |
 
-¹ needs a real collaborator who agrees to be credited.
+### 🧭 Guided — the agent helps, you act
 
-### 🧭 Guided
+| Badge | Achievement | How to get it | Tiers | GAU |
+| :-: | :-: | :-: | :-: | :-: |
+| <img src="assets/badges/galaxy-brain.png" alt="Galaxy Brain" width="72"> | **Galaxy Brain** | Answers accepted in GitHub Discussions | <table><tr><th>Default</th><th>🥉 Bronze</th><th>🥈 Silver</th><th>🥇 Gold</th></tr><tr><td align="center"><img src="assets/badges/galaxy-brain.png" width="48"></td><td align="center"><img src="assets/badges/galaxy-brain-bronze.png" width="48"></td><td align="center"><img src="assets/badges/galaxy-brain-silver.png" width="48"></td><td align="center"><img src="assets/badges/galaxy-brain-gold.png" width="48"></td></tr><tr><td align="center">2</td><td align="center">8</td><td align="center">16</td><td align="center">32</td></tr></table> | 🟡 Guided |
+| <img src="assets/badges/starstruck.png" alt="Starstruck" width="72"> | **Starstruck** | A repository of yours gets stars | <table><tr><th>Default</th><th>🥉 Bronze</th><th>🥈 Silver</th><th>🥇 Gold</th></tr><tr><td align="center"><img src="assets/badges/starstruck.png" width="48"></td><td align="center"><img src="assets/badges/starstruck-bronze.png" width="48"></td><td align="center"><img src="assets/badges/starstruck-silver.png" width="48"></td><td align="center"><img src="assets/badges/starstruck-gold.png" width="48"></td></tr><tr><td align="center">16</td><td align="center">128</td><td align="center">512</td><td align="center">4096</td></tr></table> | 🟡 Guided |
+| <img src="assets/badges/public-sponsor.png" alt="Public Sponsor" width="72"> | **Public Sponsor** | Sponsor someone through GitHub Sponsors | <table><tr><th>Single tier</th></tr><tr><td align="center"><img src="assets/badges/public-sponsor.png" width="48"></td></tr><tr><td align="center">1</td></tr></table> | 🟡 Guided |
 
-| | Achievement | How it's earned | Tiers | GAU | Playbook |
-|---|---|---|---|---|---|
-| 🧠 | **Galaxy Brain** | Answers accepted in GitHub Discussions | 2 · 8 · 16 · 32 | 🟡 | [galaxy-brain.md](achievements/galaxy-brain.md) |
-| ⭐ | **Starstruck** | A repository of yours gets stars | 16 · 128 · 512 · 4096 | 🟡 | [starstruck.md](achievements/starstruck.md) |
-| 💖 | **Public Sponsor** | Sponsor someone through GitHub Sponsors | single | 🟡 | [public-sponsor.md](achievements/public-sponsor.md) |
+### 🔒 Not earnable today
 
-### 🔒 Retired, experimental and secret
+| Badge | Achievement | How to get it | Tiers | Status |
+| :-: | :-: | :-: | :-: | :-: |
+| <img src="assets/badges/heart-on-your-sleeve.png" alt="Heart On Your Sleeve" width="72"> | **Heart On Your Sleeve** | React to something with ❤️ | <table><tr><th>Default</th><th>🥉 Bronze</th><th>🥈 Silver</th><th>🥇 Gold</th></tr><tr><td align="center"><img src="assets/badges/heart-on-your-sleeve.png" width="48"></td><td align="center"><img src="assets/badges/heart-on-your-sleeve-bronze.png" width="48"></td><td align="center"><img src="assets/badges/heart-on-your-sleeve-silver.png" width="48"></td><td align="center"><img src="assets/badges/heart-on-your-sleeve-gold.png" width="48"></td></tr><tr><td align="center">1</td><td align="center">16</td><td align="center">128</td><td align="center">?</td></tr></table> | 🧪 Experimental, disabled |
+| <img src="assets/badges/open-sourcerer.png" alt="Open Sourcerer" width="72"> | **Open Sourcerer** | PRs merged in several public repositories | <table><tr><th>Default</th><th>🥉 Bronze</th><th>🥈 Silver</th><th>🥇 Gold</th></tr><tr><td align="center"><img src="assets/badges/open-sourcerer.png" width="48"></td><td align="center"><img src="assets/badges/open-sourcerer-bronze.png" width="48"></td><td align="center"><img src="assets/badges/open-sourcerer-silver.png" width="48"></td><td align="center"><img src="assets/badges/open-sourcerer-gold.png" width="48"></td></tr><tr><td align="center">1</td><td align="center">8</td><td align="center">16</td><td align="center">64</td></tr></table> | 🧪 Experimental, disabled |
+| <img src="assets/badges/arctic-code-vault-contributor.png" alt="Arctic Code Vault Contributor" width="72"> | **Arctic Code Vault Contributor** | Code in the 2020 GitHub Archive Program | <table><tr><th>Single tier</th></tr><tr><td align="center"><img src="assets/badges/arctic-code-vault-contributor.png" width="48"></td></tr><tr><td align="center">1</td></tr></table> | ⛔ Retired |
+| <img src="assets/badges/mars-2020-contributor.png" alt="Mars 2020 Contributor" width="72"> | **Mars 2020 Contributor** | Code used by the Ingenuity helicopter | <table><tr><th>Single tier</th></tr><tr><td align="center"><img src="assets/badges/mars-2020-contributor.png" width="48"></td></tr><tr><td align="center">1</td></tr></table> | ⛔ Retired |
 
-| | Achievement | Status |
-|---|---|---|
-| ❤️ | **Heart On Your Sleeve** | 🧪 experimental, disabled (briefly re-enabled by mistake in March 2026) |
-| 🧙 | **Open Sourcerer** | 🧪 experimental, disabled (same incident) |
-| ✨ | **Finishing Touch** | 🏢 only for people improving GitHub's own UI |
-| 🧊 | **Arctic Code Vault Contributor** | ⛔ retired (2020 Archive Program) |
-| 🚁 | **Mars 2020 Contributor** | ⛔ retired (Ingenuity mission) |
-| 🛰️ | **Proxima Pioneer / Staffshipper / Staffuser** | 🏢 GitHub staff only |
+Also hidden or internal: **Finishing Touch** (PRs improving GitHub's own UI) and
+**Proxima Pioneer / Staffshipper / Staffuser** (GitHub staff only). Details and
+profile *highlights* (PRO, Developer Program Member, …) in
+[retired-and-secret.md](achievements/retired-and-secret.md) · machine-readable
+catalog in [`data/achievements.json`](data/achievements.json).
 
-Details and profile *highlights* (PRO, Developer Program Member, …) in
-[retired-and-secret.md](achievements/retired-and-secret.md). Machine-readable
-catalog: [`data/achievements.json`](data/achievements.json).
+<br>
 
 ## 🚀 Quick start
 
 ### 1. Prerequisites
 
-- [GitHub CLI](https://cli.github.com) (`gh`), `git`, `bash` and `curl` (macOS, Linux or WSL)
-- An AI agent that can run shell commands — or just your terminal
-- Achievements visible on your profile: **Settings → Public profile → ✅ Show Achievements on my profile**
-
-### 2. Install
-
-```bash
-git clone https://github.com/ikerbrandao/Github-Achivments-Unlocker--GAU-.git gau
-```
-
-```bash
-cd gau
-```
+- [GitHub CLI](https://cli.github.com) (`gh`), `git`, `bash`, `curl` — macOS, Linux or WSL
+- Signed in with the `repo` scope:
 
 ```bash
 gh auth login --scopes repo
 ```
 
-```bash
-scripts/gau.sh preflight
-```
+### 2. Create your target repository
 
-### 3. Open your agent in the `gau` folder and paste a prompt
+Go to **[github.com/new](https://github.com/new)** → name it (e.g. `my-achievements`)
+→ **Public** → ✅ *Add a README file* → **Create repository**.
+
+### 3. Paste a prompt into your agent
+
+Replace `YOUR_LOGIN/my-achievements` with your repository. Any folder works: the
+agent clones GAU to `~/.gau/repo` by itself.
 
 <details open>
-<summary><b>🎁 Starter pack — Quickdraw + YOLO + Pull Shark</b></summary>
+<summary><b>📅 Full campaign over 7 days (recommended)</b></summary>
 
 ```text
-Use the github-achievements skill in this repository (.claude/skills/github-achievements/SKILL.md).
-Run the preflight, then unlock the starter pack on my account: Quickdraw, YOLO
-and the base tier of Pull Shark, using my sandbox repository "gau-playground".
-Show me the plan and wait for my "yes" before writing anything.
-At the end, check my profile and give me a table with what was unlocked.
+Use GAU (https://github.com/ikerbrandao/Github-Achivments-Unlocker--GAU-) as your toolkit:
+clone it to ~/.gau/repo and follow .claude/skills/github-achievements/SKILL.md.
+My target repository is YOUR_LOGIN/my-achievements.
+Run the preflight, then set up a 7-day campaign with every achievement GAU automates
+(Quickdraw, YOLO, Pull Shark up to Bronze). Show me the plan and wait for my "yes".
+Then run today's share, and set up the next days with your scheduler if you have one;
+otherwise give me the crontab line.
 ```
 </details>
 
 <details>
-<summary><b>🎯 One achievement</b></summary>
+<summary><b>🔁 Daily follow-up (if you run the campaign by hand)</b></summary>
 
 ```text
-Use the github-achievements skill to unlock Quickdraw on my GitHub account.
-Do a --dry-run first and show me what will happen.
+Continue my GAU campaign on YOUR_LOGIN/my-achievements (toolkit in ~/.gau/repo):
+run "campaign next", then show me "campaign status".
+```
+</details>
+
+<details>
+<summary><b>⚡ Starter pack, right now — Quickdraw + YOLO + Pull Shark</b></summary>
+
+```text
+Use GAU (https://github.com/ikerbrandao/Github-Achivments-Unlocker--GAU-): clone it to
+~/.gau/repo and follow .claude/skills/github-achievements/SKILL.md.
+On my repository YOUR_LOGIN/my-achievements, run the starter pack now:
+Quickdraw, YOLO and the base tier of Pull Shark. Dry-run first and wait for my "yes".
 ```
 </details>
 
@@ -121,18 +143,9 @@ Do a --dry-run first and show me what will happen.
 <summary><b>🧑‍🤝‍🧑 Pair Extraordinaire with a friend</b></summary>
 
 ```text
-Use the github-achievements skill to unlock Pair Extraordinaire.
+Use GAU (toolkit in ~/.gau/repo, skill .claude/skills/github-achievements/SKILL.md).
+Add Pair Extraordinaire to my campaign on YOUR_LOGIN/my-achievements, 10 PRs over 7 days.
 My co-author is @FRIEND_LOGIN and they agreed to be credited.
-```
-</details>
-
-<details>
-<summary><b>🦈 Pull Shark Bronze (16 merged PRs)</b></summary>
-
-```text
-Use the github-achievements skill. Check how many merged pull requests I already
-have, then run Pull Shark up to the Bronze tier (16) in gau-playground, with
-5 seconds between pull requests.
 ```
 </details>
 
@@ -140,9 +153,9 @@ have, then run Pull Shark up to the Bronze tier (16) in gau-playground, with
 <summary><b>🧠 Galaxy Brain (guided)</b></summary>
 
 ```text
-Use the github-achievements skill to help me earn Galaxy Brain. I know
-TypeScript and React. Find 5 unanswered questions in GitHub Discussions Q&A
-that I could answer, and draft answers for me to review. Do not post anything.
+Use GAU's github-achievements skill to help me earn Galaxy Brain. I know TypeScript
+and React. Find 5 unanswered questions in GitHub Discussions Q&A that I could answer,
+and draft answers for me to review. Do not post anything.
 ```
 </details>
 
@@ -150,58 +163,96 @@ that I could answer, and draft answers for me to review. Do not post anything.
 <summary><b>📊 Check my progress</b></summary>
 
 ```text
-Use the github-achievements skill to check which achievements my profile shows
-and tell me which ones I can still unlock with GAU.
+Use GAU's github-achievements skill: show my campaign status on
+YOUR_LOGIN/my-achievements and which achievements my profile already shows.
 ```
 </details>
 
-> **No skill support in your agent?** Start the prompt with
-> *"Read `.claude/skills/github-achievements/SKILL.md` and follow it."* —
-> [`AGENTS.md`](AGENTS.md) already points agents like Codex and Cursor there.
+<br>
 
-### Want the skill everywhere?
+## 📅 Campaign mode
+
+A campaign spreads the work over several days instead of one burst. The plan is
+saved **in your repository** (`.gau/campaign.conf`), and progress is read back
+from its issues and pull requests, so `next` can run from any machine and any
+number of times a day — it only does what is still due.
+
+| Day | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+| --- | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
+| ⚡ Quickdraw | 1 | | | | | | |
+| 🤠 YOLO | 1 | | | | | | |
+| 🦈 Pull Shark (16) | 3 | 3 | 2 | 2 | 2 | 2 | 2 |
 
 ```bash
-mkdir -p ~/.claude/skills && cp -r .claude/skills/github-achievements ~/.claude/skills/
+~/.gau/repo/scripts/gau.sh campaign init   --repo YOUR_LOGIN/my-achievements --days 7
+~/.gau/repo/scripts/gau.sh campaign next   --repo YOUR_LOGIN/my-achievements   # once a day
+~/.gau/repo/scripts/gau.sh campaign status --repo YOUR_LOGIN/my-achievements
+~/.gau/repo/scripts/gau.sh campaign cron   --repo YOUR_LOGIN/my-achievements   # prints a crontab line
 ```
 
-The skill clones GAU into `~/.gau/repo` by itself when it is not run from this folder.
+The daily run can come from your **crontab**, from your **agent's scheduler**,
+or from **you** pasting the daily prompt. GAU deliberately does not use GitHub
+Actions for this: Actions' terms reserve hosted runners for work related to the
+repository's own software project.
+
+<br>
+
+## 🥇 Can GAU max out everything?
+
+No, and no honest tool can. Here is where the line is and why:
+
+| Achievement | GAU goes up to | What it takes beyond that |
+| --- | :-: | --- |
+| 🦈 Pull Shark | 🥉 16 PRs | Silver (128) and Gold (1024) from empty PRs is bulk inauthentic activity under GitHub's [Acceptable Use Policies](https://docs.github.com/en/site-policy/acceptable-use-policies/github-acceptable-use-policies) — the kind that gets accounts flagged. Real contributions count: every merged PR anywhere adds up. |
+| 🧑‍🤝‍🧑 Pair Extraordinaire | 🥉 10 PRs | Pair with friends on real work; it counts for both of you. |
+| ⭐ Starstruck | guided | Real people starring a project. Bought or traded stars get removed. |
+| 🧠 Galaxy Brain | guided | Someone else accepting your answers. |
+| 💖 Public Sponsor | guided | A sponsorship from you (from US$1). |
+
+<br>
 
 ## 🖥️ Without an AI agent
 
-Every playbook is a plain script. Add `--dry-run` to see each GitHub call without making it.
+Every playbook is a plain script. Add `--dry-run` to print each GitHub call instead of making it.
 
 ```bash
-scripts/gau.sh starter                                  # Quickdraw + YOLO + Pull Shark base
-scripts/gau.sh quickdraw
-scripts/gau.sh yolo [--reviewer FRIEND_LOGIN]
-scripts/gau.sh pull-shark --count 16
-scripts/gau.sh pair-extraordinaire --coauthor FRIEND_LOGIN
-scripts/gau.sh check [LOGIN]                            # list achievements on a profile
+git clone https://github.com/ikerbrandao/Github-Achivments-Unlocker--GAU-.git ~/.gau/repo
+```
+
+```bash
+cd ~/.gau/repo
+```
+
+```bash
+scripts/gau.sh preflight           --repo YOUR_LOGIN/my-achievements
+scripts/gau.sh starter             --repo YOUR_LOGIN/my-achievements
+scripts/gau.sh quickdraw           --repo YOUR_LOGIN/my-achievements
+scripts/gau.sh yolo                --repo YOUR_LOGIN/my-achievements [--reviewer FRIEND]
+scripts/gau.sh pull-shark          --repo YOUR_LOGIN/my-achievements --count 16
+scripts/gau.sh pair-extraordinaire --repo YOUR_LOGIN/my-achievements --coauthor FRIEND
+scripts/gau.sh campaign <init|next|status|cron> --repo YOUR_LOGIN/my-achievements
+scripts/gau.sh check [LOGIN]
 ```
 
 | Flag | Meaning |
 |---|---|
-| `--repo NAME` | sandbox repository (default `gau-playground`, created if missing) |
-| `--private` | create the sandbox as private (public counts more reliably) |
+| `--repo OWNER/NAME` | your target repository (must be yours; created if missing) |
+| `--private` | create the target as private if it does not exist (public counts more reliably) |
 | `--sleep N` | seconds between write calls (default 3) |
 | `--dry-run` | print every API call instead of making it |
 | `-y, --yes` | skip the confirmation prompt |
 
-## 🛡️ Safety first
+<br>
 
-GAU is built to keep your account in good standing:
+## 🛡️ Safety
 
-- ✅ Acts **only** in a repository you own; never touches other people's projects.
-- ✅ Uses your existing `gh` login; tokens are never printed or stored by GAU.
-- ✅ Caps automation (Pull Shark 16, Pair Extraordinaire 10) and waits between writes.
-- ✅ Asks before creating anything; `--dry-run` everywhere.
-- ❌ No fake or second accounts (GitHub allows one free personal account per person).
-- ❌ No star trading, no bought stars, no auto-posted answers, no payments.
+- ✅ Writes **only** to the repository you name, and only if you own it.
+- ✅ Uses your existing `gh` login; GAU never prints or stores tokens.
+- ✅ Caps (Pull Shark 16, Pair Extraordinaire 10), pauses between writes, a confirmation before anything.
+- ✅ Everything GAU creates is labelled as GAU's — nothing is disguised.
+- ❌ No extra accounts (GitHub allows one free personal account per person), no star trading, no auto-posted answers, no payments.
 
-Higher tiers are meant to come from real work. GAU gets you the first badges
-and then shows you how to earn the rest for real. See GitHub's
-[Acceptable Use Policies](https://docs.github.com/en/site-policy/acceptable-use-policies/github-acceptable-use-policies).
+<br>
 
 ## 📁 Project structure
 
@@ -210,39 +261,43 @@ and then shows you how to earn the rest for real. See GitHub's
 ├── .claude/skills/github-achievements/SKILL.md   # the agent skill (start here)
 ├── AGENTS.md                                     # pointer for other AI agents
 ├── achievements/                                 # one playbook per achievement
+├── assets/badges/                                # badge artwork
 ├── data/achievements.json                        # machine-readable catalog
 ├── scripts/
 │   ├── gau.sh                                    # entry point
+│   ├── campaign.sh                               # multi-day plan: init / next / status / cron
 │   ├── preflight.sh  check.sh                    # read-only
 │   ├── quickdraw.sh  yolo.sh  pull-shark.sh  pair-extraordinaire.sh
 │   └── lib.sh                                    # shared helpers (gh api REST)
-└── tests/smoke.sh                                # offline dry-run tests
+├── tests/smoke.sh                                # offline dry-run tests
+└── tools/readme/                                 # README generator (edit the templates here)
 ```
+
+<br>
 
 ## ❓ FAQ
 
 <details>
 <summary><b>I ran a playbook but the badge isn't there.</b></summary>
 
-Achievements are computed asynchronously: usually minutes, sometimes a few
-hours. Check that achievements are visible in your profile settings and that
-the sandbox is public. For YOLO, run again with `--reviewer` and a friend who
-is a collaborator.
+Achievements are computed asynchronously: usually minutes, sometimes hours.
+Check that achievements are visible in your profile settings and that the
+target is public. For YOLO, run it again with `--reviewer` and a friend who is a
+collaborator on the repository.
 </details>
 
 <details>
-<summary><b>Is this allowed?</b></summary>
+<summary><b>Can I delete the repository afterwards?</b></summary>
 
-Opening and merging pull requests and closing issues in your own repository is
-normal GitHub usage. Mass-generating activity, spamming others, fake accounts
-or star trading are not — which is why GAU doesn't do any of that.
+Wait until the badges show up. Earned badges generally stay, but GitHub does not
+document it, so keeping the repository is the safe choice.
 </details>
 
 <details>
-<summary><b>Can I delete the sandbox afterwards?</b></summary>
+<summary><b>My cron job says gh is not logged in.</b></summary>
 
-Yes, but keep it until the badges show up. Badges already earned are generally
-kept, but GitHub doesn't document this, so keeping the repository is the safest choice.
+Cron runs without your shell profile. Run `gh auth status` inside the cron line
+to check, or export `GH_TOKEN` for it.
 </details>
 
 <details>
@@ -251,14 +306,19 @@ kept, but GitHub doesn't document this, so keeping the repository is the safest 
 Achievements are a github.com feature. GAU targets github.com only.
 </details>
 
+<br>
+
 ## 🗺️ Roadmap
 
 - [x] Quickdraw, YOLO, Pull Shark, Pair Extraordinaire playbooks
 - [x] Guided Galaxy Brain, Starstruck, Public Sponsor
-- [x] Retired/secret badge catalog
-- [ ] Progress dashboard (current tier → next tier) in `check`
+- [x] Target repository flow + multi-day campaigns
+- [x] Retired/secret badge catalog with artwork
+- [ ] Progress bar (current tier → next tier) in `check`
 - [ ] Auto-detect when experimental badges come back
 - [ ] More README translations
+
+<br>
 
 ## 🤝 Contributing
 
@@ -266,17 +326,21 @@ Found a new badge, a changed threshold or a better recipe?
 [Open an issue](https://github.com/ikerbrandao/Github-Achivments-Unlocker--GAU-/issues/new)
 or read [CONTRIBUTING.md](CONTRIBUTING.md). If GAU helped you, a ⭐ helps others find it.
 
-## 📚 Sources
+## 📚 Sources and credits
 
 GitHub publishes no official list of achievements. GAU's catalog is cross-checked against:
 
+- [drknzz/GitHub-Achievements](https://github.com/drknzz/GitHub-Achievements) — badge artwork (MIT, see [`assets/badges/LICENSE-drknzz`](assets/badges/LICENSE-drknzz)) and layout inspiration
 - [Schweinepriester/github-profile-achievements](https://github.com/Schweinepriester/github-profile-achievements) — the reference community list
 - [GitHub Community — achievements incident, 2026-03-27](https://github.com/orgs/community/discussions/190842)
 - [GitHub Community — How to get YOLO](https://github.com/orgs/community/discussions/19146)
 - [GitHub Community — Getting Pair Extraordinaire](https://github.com/orgs/community/discussions/157912)
-- [githubcity.blog — GitHub Achievements Guide](https://githubcity.blog/github-achievements/)
-- [gh-achievements.vercel.app — All GitHub Achievements](https://gh-achievements.vercel.app/achievements/)
+- [githubcity.blog](https://githubcity.blog/github-achievements/) · [gh-achievements.vercel.app](https://gh-achievements.vercel.app/achievements/)
 
-## 📄 License
+Badge designs are GitHub's. GAU is a community project, [MIT](LICENSE)-licensed,
+and not affiliated with or endorsed by GitHub.
 
-[MIT](LICENSE). GAU is a community project and is not affiliated with or endorsed by GitHub.
+<div align="center">
+<br>
+<img src="assets/badges/pull-shark-gold.png" width="64"> <img src="assets/badges/pair-extraordinaire-gold.png" width="64"> <img src="assets/badges/galaxy-brain-gold.png" width="64"> <img src="assets/badges/starstruck-gold.png" width="64">
+</div>

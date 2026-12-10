@@ -10,10 +10,10 @@
 ## Steps the agent runs
 
 1. `scripts/preflight.sh` — read-only checks.
-2. `scripts/quickdraw.sh` — creates the sandbox repository if needed, opens an issue, closes it in the same second.
+2. `scripts/quickdraw.sh` — works in your target repository (created if missing), opens an issue, closes it in the same second.
 
 ```bash
-scripts/gau.sh quickdraw
+scripts/gau.sh quickdraw --repo YOUR_LOGIN/my-achievements
 ```
 
 ## Manual alternative
@@ -23,5 +23,5 @@ scripts/gau.sh quickdraw
 
 ## Gotchas
 
-- The repository must have **Issues** enabled (the sandbox does).
+- The repository must have **Issues** enabled (new repositories do).
 - The badge usually appears within minutes; it can take a few hours.

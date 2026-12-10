@@ -55,6 +55,21 @@ expect 1 "pair with yourself"            env GAU_LOGIN_OVERRIDE=octocat $g pair-
 expect 1 "bad repo name"                 $g quickdraw --repo "a/b" --dry-run
 expect 1 "bad reviewer login"            $g yolo --reviewer "bad login" --dry-run
 
+echo "target repository and campaign"
+expect 0 "OWNER/NAME target"             $g quickdraw --repo your-login/my-repo --dry-run
+expect 1 "someone else's repo refused"   $g quickdraw --repo someone/their-repo --dry-run
+expect 0 "campaign init"                 $g campaign init --repo my-repo --days 7 --dry-run
+expect 0 "campaign init with pair"       $g campaign init --repo my-repo --pair 4 --coauthor friend --dry-run
+expect 0 "campaign next"                 $g campaign next --repo my-repo --dry-run
+expect 0 "campaign status"               $g campaign status --repo my-repo --dry-run
+expect 0 "campaign cron"                 $g campaign cron --repo my-repo --dry-run
+contains "campaign writes the plan"      ".gau/campaign.conf"           $g campaign init --repo my-repo --dry-run
+contains "day 1 share of 16 over 7 days" "3 due today"                  $g campaign next --repo my-repo --dry-run
+expect 1 "campaign over cap"             $g campaign init --pull-shark 17 --dry-run
+expect 1 "campaign pair needs coauthor"  $g campaign init --pair 2 --dry-run
+expect 1 "campaign too long"             $g campaign init --days 31 --dry-run
+expect 1 "campaign unknown subcommand"   $g campaign launch --dry-run
+
 echo "catalog"
 expect 0 "achievements.json is valid"    jq -e '.achievements | length > 0' data/achievements.json
 expect 0 "every script in the catalog exists" \

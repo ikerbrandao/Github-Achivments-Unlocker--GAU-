@@ -6,7 +6,7 @@ Thanks for helping! The most valuable contributions are:
    issue with a screenshot, the date, and how it was earned (link to a
    community discussion if there is one).
 2. **Playbooks that work.** A new script must be idempotent, support
-   `--dry-run`, use only `gh api` (REST), stay inside the user's own sandbox
+   `--dry-run`, use only `gh api` (REST), stay inside the target repository the user owns
    repository, and respect the hard rules in
    [`SKILL.md`](.claude/skills/github-achievements/SKILL.md).
 3. **Translations** of the README.
@@ -19,8 +19,11 @@ tests/smoke.sh          # offline, no token needed
 scripts/gau.sh quickdraw --dry-run
 ```
 
+The READMEs are generated from `tools/readme/`: edit the templates or
+`tables.py`, then run `python3 tools/readme/render.py` (CI checks they match).
+
 When an achievement changes status, update together:
-`data/achievements.json`, `achievements/<id>.md`, both READMEs and `CHANGELOG.md`.
+`data/achievements.json`, `achievements/<id>.md`, `tools/readme/` and `CHANGELOG.md`.
 
 ## What we will not merge
 

@@ -40,7 +40,8 @@ html="$(curl -fsSL -A "gau-check/$GAU_VERSION" "$url")" || die "could not read $
 
 # Each badge is an <img alt="Achievement: NAME" ...>; a tier label "x2".."x4"
 # follows it when the badge has more than one tier.
-mapfile -t rows < <(
+rows=()
+while IFS= read -r line; do rows+=("$line"); done < <(
   printf '%s' "$html" | tr '\n' ' ' \
     | grep -oE 'alt="Achievement: [^"]+"|achievement-tier-label[^>]*>[^<]*x[0-9]+' \
     | sed -E 's/^alt="Achievement: ([^"]+)"$/A\t\1/; s/^achievement-tier-label.*>[^<]*(x[0-9]+)$/T\t\1/' \
@@ -55,10 +56,11 @@ mapfile -t rows < <(
 
 if [[ $json == 1 ]]; then
   printf '['
-  for i in "${!rows[@]}"; do
-    IFS=$'\t' read -r name tier <<<"${rows[$i]}"
-    [[ $i -gt 0 ]] && printf ','
-    printf '{"name":"%s","tier":"%s"}' "$name" "$tier"
+  sep=""
+  for row in ${rows[@]+"${rows[@]}"}; do
+    IFS=$'\t' read -r name tier <<<"$row"
+    printf '%s{"name":"%s","tier":"%s"}' "$sep" "$name" "$tier"
+    sep=","
   done
   printf ']\n'
   exit 0

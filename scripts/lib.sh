@@ -4,7 +4,7 @@
 
 set -euo pipefail
 
-GAU_VERSION="0.1.0"
+GAU_VERSION="0.2.0"
 GAU_DEFAULT_REPO="gau-playground"
 GAU_MARKER_DIR=".gau"
 
@@ -28,6 +28,7 @@ step() { printf '\n%s==> %s%s\n' "$C_BOLD" "$*" "$C_RESET" >&2; }
 DRY_RUN="${GAU_DRY_RUN:-0}"
 ASSUME_YES="${GAU_YES:-0}"
 REPO_NAME="${GAU_REPO:-$GAU_DEFAULT_REPO}"
+REPO_OWNER=""
 REPO_PRIVATE="${GAU_PRIVATE:-0}"
 SLEEP_SECONDS="${GAU_SLEEP:-3}"
 
@@ -50,6 +51,12 @@ parse_common_flags() {
     esac
     shift
   done
+  # --repo accepts NAME or OWNER/NAME. The owner must be you: GAU only ever
+  # writes to repositories of the signed-in account.
+  if [[ "$REPO_NAME" == */* ]]; then
+    REPO_OWNER="${REPO_NAME%%/*}"; REPO_NAME="${REPO_NAME#*/}"
+    [[ "$REPO_OWNER" =~ ^[A-Za-z0-9-]+$ ]] || die "invalid repository owner: $REPO_OWNER"
+  fi
   [[ "$REPO_NAME" =~ ^[A-Za-z0-9._-]+$ ]] || die "invalid repository name: $REPO_NAME"
   [[ "$SLEEP_SECONDS" =~ ^[0-9]+$ ]] || die "--sleep must be a whole number of seconds"
 }
@@ -57,8 +64,9 @@ parse_common_flags() {
 common_flags_help() {
   cat <<'EOF'
 Common flags:
-  --repo NAME     sandbox repository in your account (default: gau-playground)
-  --private       create the sandbox as private (public counts more reliably)
+  --repo REPO     your target repository, NAME or OWNER/NAME (default: gau-playground;
+                  created if it does not exist)
+  --private       create the target as private if missing (public counts more reliably)
   --sleep N       seconds to wait between write calls (default: 3)
   --dry-run       print every GitHub call instead of making it
   -y, --yes       do not ask for confirmation
@@ -74,8 +82,10 @@ require_cmd() {
 
 require_gh() {
   require_cmd gh "Install the GitHub CLI: https://cli.github.com"
-  if [[ "$DRY_RUN" == 1 ]]; then return 0; fi
-  gh auth status >/dev/null 2>&1 || die "gh is not authenticated. Run: gh auth login"
+  if [[ "$DRY_RUN" != 1 ]]; then
+    gh auth status >/dev/null 2>&1 || die "gh is not authenticated. Run: gh auth login"
+  fi
+  check_owner
 }
 
 # Login of the authenticated user (cached).
@@ -91,6 +101,15 @@ current_login() {
 }
 
 full_repo() { printf '%s/%s' "$(current_login)" "$REPO_NAME"; }
+
+# Refuse to work on a repository the signed-in account does not own.
+check_owner() {
+  [[ -z "$REPO_OWNER" ]] && return 0
+  local me; me="$(current_login)"
+  if [[ "$(lower "$REPO_OWNER")" != "$(lower "$me")" ]]; then
+    die "$REPO_OWNER/$REPO_NAME is not yours (you are @$me). GAU only works on your own repositories."
+  fi
+}
 
 confirm() {
   local prompt="$1"
@@ -123,6 +142,8 @@ api() {
   gh api -X "$method" "$path" "$@" --jq "$jq_filter"
 }
 
+lower() { printf '%s' "$1" | tr '[:upper:]' '[:lower:]'; }
+
 # base64 without line wrapping on both GNU and BSD.
 b64() { printf '%s' "$1" | base64 | tr -d '\n'; }
 
@@ -136,24 +157,39 @@ default_branch() {
   gh api "repos/$(full_repo)" --jq .default_branch
 }
 
-# Create the sandbox repository if it does not exist yet.
+# Create the target repository if it does not exist yet.
 ensure_repo() {
   local repo; repo="$(full_repo)"
   if repo_exists; then
-    ok "sandbox repository: https://github.com/$repo"
+    ok "target repository: https://github.com/$repo"
+    seed_if_empty
     return 0
   fi
   local visibility="public"; [[ "$REPO_PRIVATE" == 1 ]] && visibility="private"
   confirm "Create the $visibility repository $repo to run the playbooks in?"
   api .full_name POST user/repos \
     -f name="$REPO_NAME" \
-    -f description="Sandbox for GitHub Achievements Unlocker (GAU)" \
+    -f description="Achievements unlocked with GAU — https://github.com/ikerbrandao/Github-Achivments-Unlocker--GAU-" \
     -F private="$([[ "$REPO_PRIVATE" == 1 ]] && echo true || echo false)" \
     -F auto_init=true \
     -F has_issues=true >/dev/null
   ok "created https://github.com/$repo"
   # A fresh repository can take a moment before its default branch is readable.
   [[ "$DRY_RUN" == 1 ]] || sleep 3
+}
+
+# A repository created without a README has no branch to start from: give it
+# a first commit on its default branch.
+seed_if_empty() {
+  [[ "$DRY_RUN" == 1 ]] && return 0
+  if gh api "repos/$(full_repo)/commits?per_page=1" --jq 'length' >/dev/null 2>&1; then
+    return 0
+  fi
+  log "$(full_repo) is empty: adding a README so there is a branch to work from"
+  api .commit.sha PUT "repos/$(full_repo)/contents/README.md" \
+    -f message="Initial commit" \
+    -f content="$(b64 "# $REPO_NAME"$'\n\n'"Achievements unlocked with [GAU](https://github.com/ikerbrandao/Github-Achivments-Unlocker--GAU-)."$'\n')" >/dev/null
+  sleep 2
 }
 
 # SHA of the head commit of a branch.
@@ -222,7 +258,7 @@ record_run() {
 }
 
 # pr_cycle ACHIEVEMENT TITLE [REVIEWER] [TRAILER]
-# One full pull-request cycle in the sandbox: branch -> commit -> PR -> merge.
+# One full pull-request cycle in the target repository: branch -> commit -> PR -> merge.
 #   REVIEWER  login to request a review from before merging (YOLO). Optional.
 #   TRAILER   extra commit trailer lines, e.g. "Co-authored-by: ..." Optional.
 # Prints the merged PR number.
@@ -252,7 +288,7 @@ pr_cycle() {
       || warn "could not request a review from @$reviewer (is that account a collaborator on $(full_repo)?)"
   fi
 
-  # Squash keeps the history of the sandbox short; the trailer goes into the
+  # Squash keeps the history of the target short; the trailer goes into the
   # squash commit so co-authors are credited on the default branch.
   merge_pr "$number" squash "$title (#$number)" "$trailer"
   delete_branch "$branch"

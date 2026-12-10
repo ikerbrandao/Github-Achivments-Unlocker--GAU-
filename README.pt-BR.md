@@ -1,119 +1,141 @@
 <div align="center">
 
-# 🏆 GAU — GitHub Achievements Unlocker
+<img src="assets/badges/pull-shark-animated.gif" alt="Pull Shark" width="160">
 
-**Deixe seu agente de IA desbloquear conquistas do perfil do GitHub para você — com segurança, transparência e um playbook de cada vez.**
+# 🏆 GAU — GitHub Achievements Unlocker 🏆
+
+**Crie um repositório, cole um prompt e deixe seu agente de IA desbloquear conquistas do GitHub —<br>ao longo de uma semana, às claras, na sua própria conta.**
 
 [![CI](https://github.com/ikerbrandao/Github-Achivments-Unlocker--GAU-/actions/workflows/ci.yml/badge.svg)](https://github.com/ikerbrandao/Github-Achivments-Unlocker--GAU-/actions/workflows/ci.yml)
 [![Licença: MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-blue.svg)](LICENSE)
-![Versão](https://img.shields.io/badge/vers%C3%A3o-0.1.0-informational)
-![Conquistas](https://img.shields.io/badge/automatizadas-4%20conquistas-brightgreen)
+![Versão](https://img.shields.io/badge/vers%C3%A3o-0.2.0-informational)
+![Automatizadas](https://img.shields.io/badge/automatizadas-4%20conquistas-brightgreen)
+![Funciona com](https://img.shields.io/badge/funciona%20com-Claude%20Code%20·%20Codex%20·%20Cursor%20·%20Gemini%20CLI-8A2BE2)
 [![PRs bem-vindos](https://img.shields.io/badge/PRs-bem--vindos-ff69b4.svg)](CONTRIBUTING.md)
 
 [English](README.md) · **Português (Brasil)**
 
+<img src="assets/badges/quickdraw.png" width="56"> <img src="assets/badges/yolo.png" width="56"> <img src="assets/badges/pull-shark-bronze.png" width="56"> <img src="assets/badges/pair-extraordinaire-bronze.png" width="56"> <img src="assets/badges/galaxy-brain.png" width="56"> <img src="assets/badges/starstruck.png" width="56"> <img src="assets/badges/public-sponsor.png" width="56">
+
 </div>
 
----
+<br>
 
-O GAU é uma **skill para agentes de IA** acompanhada de **playbooks em Bash**
-pequenos e testados. Você cola um prompt no seu agente (Claude Code, Codex,
-Cursor, Gemini CLI…) e ele executa a sequência de ações no GitHub que termina
-em uma conquista — num repositório sandbox **seu**, pela CLI oficial do GitHub.
+## ⚙️ Como funciona
+
+<div align="center">
+
+| 1️⃣ Você cria um repositório | 2️⃣ Você cola um prompt | 3️⃣ O agente faz o resto |
+| :-: | :-: | :-: |
+| Um repo novo e vazio na sua conta,<br>ex.: `voce/minhas-conquistas` | Copie um dos prompts abaixo no<br>Claude Code, Codex, Cursor, Gemini CLI… | Ele usa **este** repo como kit de ferramentas<br>e trabalha **no seu**, um pouco por dia |
+
+</div>
 
 ```mermaid
 flowchart LR
-    A[💬 Seu prompt] --> B[🤖 Agente de IA]
-    B -->|lê| C[📜 SKILL.md]
-    C --> D[⚙️ scripts/gau.sh]
-    D -->|gh api| E[(🧪 seu-login/gau-playground)]
-    E --> F[🏆 Conquista no seu perfil]
+    U[👤 você] -->|cria| T[(📦 voce/minhas-conquistas)]
+    U -->|cola o prompt| A[🤖 agente de IA]
+    A -->|clona o kit| G[🏆 GAU<br/>SKILL.md + scripts]
+    G -->|gh api, uma parte por dia| T
+    T --> P[🎖️ conquistas no seu perfil]
 ```
 
-## 🏅 Conquistas
+O GAU nunca mexe no próprio repositório nem no de outras pessoas: cada issue e
+pull request vai para o repositório que **você** criou, e cada um diz claramente
+que foi feito pelo GAU.
 
-> **Legenda:** 🟢 automatizada pelo GAU · 🟡 guiada (o agente ajuda, você age) · 🔒 impossível de obter hoje
+<br>
+
+## 🎖️ Lista de conquistas
+
+> Mostrar conquistas é opcional: **Settings → Public profile → ✅ Show Achievements on my profile**.
 
 ### ✅ Liberadas pelo GAU
 
-| | Conquista | Como se obtém | Níveis (base · 🥉 · 🥈 · 🥇) | GAU | Playbook |
-|---|---|---|---|---|---|
-| ⚡ | **Quickdraw** | Fechar uma issue ou PR até 5 minutos depois de abrir | único | 🟢 | [quickdraw.md](achievements/quickdraw.md) |
-| 🤠 | **YOLO** | Fazer merge de um pull request sem code review | único | 🟢 | [yolo.md](achievements/yolo.md) |
-| 🦈 | **Pull Shark** | Ter pull requests mesclados (merged) | 2 · 16 · 128 · 1024 | 🟢 até 🥉 | [pull-shark.md](achievements/pull-shark.md) |
-| 🧑‍🤝‍🧑 | **Pair Extraordinaire** | Ser coautor de um pull request mesclado | 1 · 10 · 24 · 48 | 🟢 até 🥉 ¹ | [pair-extraordinaire.md](achievements/pair-extraordinaire.md) |
+| Badge | Conquista | Como conseguir | Níveis | GAU |
+| :-: | :-: | :-: | :-: | :-: |
+| <img src="assets/badges/quickdraw.png" alt="Quickdraw" width="72"> | **Quickdraw** | Fechar uma issue ou PR até 5 minutos depois de abrir | <table><tr><th>Nível único</th></tr><tr><td align="center"><img src="assets/badges/quickdraw.png" width="48"></td></tr><tr><td align="center">1</td></tr></table> | 🟢 Automática |
+| <img src="assets/badges/yolo.png" alt="YOLO" width="72"> | **YOLO** | Fazer merge de um PR sem code review | <table><tr><th>Nível único</th></tr><tr><td align="center"><img src="assets/badges/yolo.png" width="48"></td></tr><tr><td align="center">1</td></tr></table> | 🟢 Automática |
+| <img src="assets/badges/pull-shark.png" alt="Pull Shark" width="72"> | **Pull Shark** | Ter pull requests mesclados | <table><tr><th>Padrão</th><th>🥉 Bronze</th><th>🥈 Prata</th><th>🥇 Ouro</th></tr><tr><td align="center"><img src="assets/badges/pull-shark.png" width="48"></td><td align="center"><img src="assets/badges/pull-shark-bronze.png" width="48"></td><td align="center"><img src="assets/badges/pull-shark-silver.png" width="48"></td><td align="center"><img src="assets/badges/pull-shark-gold.png" width="48"></td></tr><tr><td align="center">2</td><td align="center">16</td><td align="center">128</td><td align="center">1024</td></tr></table> | 🟢 até 🥉 Bronze |
+| <img src="assets/badges/pair-extraordinaire.png" alt="Pair Extraordinaire" width="72"> | **Pair Extraordinaire** | Ser coautor de um PR mesclado (com um amigo que concordou) | <table><tr><th>Padrão</th><th>🥉 Bronze</th><th>🥈 Prata</th><th>🥇 Ouro</th></tr><tr><td align="center"><img src="assets/badges/pair-extraordinaire.png" width="48"></td><td align="center"><img src="assets/badges/pair-extraordinaire-bronze.png" width="48"></td><td align="center"><img src="assets/badges/pair-extraordinaire-silver.png" width="48"></td><td align="center"><img src="assets/badges/pair-extraordinaire-gold.png" width="48"></td></tr><tr><td align="center">1</td><td align="center">10</td><td align="center">24</td><td align="center">48</td></tr></table> | 🟢 até 🥉 Bronze |
 
-¹ precisa de um colaborador real que concorde em ser creditado.
+### 🧭 Guiadas — o agente ajuda, você age
 
-### 🧭 Guiadas
+| Badge | Conquista | Como conseguir | Níveis | GAU |
+| :-: | :-: | :-: | :-: | :-: |
+| <img src="assets/badges/galaxy-brain.png" alt="Galaxy Brain" width="72"> | **Galaxy Brain** | Respostas aceitas no GitHub Discussions | <table><tr><th>Padrão</th><th>🥉 Bronze</th><th>🥈 Prata</th><th>🥇 Ouro</th></tr><tr><td align="center"><img src="assets/badges/galaxy-brain.png" width="48"></td><td align="center"><img src="assets/badges/galaxy-brain-bronze.png" width="48"></td><td align="center"><img src="assets/badges/galaxy-brain-silver.png" width="48"></td><td align="center"><img src="assets/badges/galaxy-brain-gold.png" width="48"></td></tr><tr><td align="center">2</td><td align="center">8</td><td align="center">16</td><td align="center">32</td></tr></table> | 🟡 Guiada |
+| <img src="assets/badges/starstruck.png" alt="Starstruck" width="72"> | **Starstruck** | Um repositório seu recebe estrelas | <table><tr><th>Padrão</th><th>🥉 Bronze</th><th>🥈 Prata</th><th>🥇 Ouro</th></tr><tr><td align="center"><img src="assets/badges/starstruck.png" width="48"></td><td align="center"><img src="assets/badges/starstruck-bronze.png" width="48"></td><td align="center"><img src="assets/badges/starstruck-silver.png" width="48"></td><td align="center"><img src="assets/badges/starstruck-gold.png" width="48"></td></tr><tr><td align="center">16</td><td align="center">128</td><td align="center">512</td><td align="center">4096</td></tr></table> | 🟡 Guiada |
+| <img src="assets/badges/public-sponsor.png" alt="Public Sponsor" width="72"> | **Public Sponsor** | Patrocinar alguém pelo GitHub Sponsors | <table><tr><th>Nível único</th></tr><tr><td align="center"><img src="assets/badges/public-sponsor.png" width="48"></td></tr><tr><td align="center">1</td></tr></table> | 🟡 Guiada |
 
-| | Conquista | Como se obtém | Níveis | GAU | Playbook |
-|---|---|---|---|---|---|
-| 🧠 | **Galaxy Brain** | Respostas aceitas no GitHub Discussions | 2 · 8 · 16 · 32 | 🟡 | [galaxy-brain.md](achievements/galaxy-brain.md) |
-| ⭐ | **Starstruck** | Um repositório seu recebe estrelas | 16 · 128 · 512 · 4096 | 🟡 | [starstruck.md](achievements/starstruck.md) |
-| 💖 | **Public Sponsor** | Patrocinar alguém pelo GitHub Sponsors | único | 🟡 | [public-sponsor.md](achievements/public-sponsor.md) |
+### 🔒 Impossíveis de obter hoje
 
-### 🔒 Aposentadas, experimentais e secretas
+| Badge | Conquista | Como conseguir | Níveis | Situação |
+| :-: | :-: | :-: | :-: | :-: |
+| <img src="assets/badges/heart-on-your-sleeve.png" alt="Heart On Your Sleeve" width="72"> | **Heart On Your Sleeve** | Reagir a algo com ❤️ | <table><tr><th>Padrão</th><th>🥉 Bronze</th><th>🥈 Prata</th><th>🥇 Ouro</th></tr><tr><td align="center"><img src="assets/badges/heart-on-your-sleeve.png" width="48"></td><td align="center"><img src="assets/badges/heart-on-your-sleeve-bronze.png" width="48"></td><td align="center"><img src="assets/badges/heart-on-your-sleeve-silver.png" width="48"></td><td align="center"><img src="assets/badges/heart-on-your-sleeve-gold.png" width="48"></td></tr><tr><td align="center">1</td><td align="center">16</td><td align="center">128</td><td align="center">?</td></tr></table> | 🧪 Experimental, desativada |
+| <img src="assets/badges/open-sourcerer.png" alt="Open Sourcerer" width="72"> | **Open Sourcerer** | PRs mesclados em vários repositórios públicos | <table><tr><th>Padrão</th><th>🥉 Bronze</th><th>🥈 Prata</th><th>🥇 Ouro</th></tr><tr><td align="center"><img src="assets/badges/open-sourcerer.png" width="48"></td><td align="center"><img src="assets/badges/open-sourcerer-bronze.png" width="48"></td><td align="center"><img src="assets/badges/open-sourcerer-silver.png" width="48"></td><td align="center"><img src="assets/badges/open-sourcerer-gold.png" width="48"></td></tr><tr><td align="center">1</td><td align="center">8</td><td align="center">16</td><td align="center">64</td></tr></table> | 🧪 Experimental, desativada |
+| <img src="assets/badges/arctic-code-vault-contributor.png" alt="Arctic Code Vault Contributor" width="72"> | **Arctic Code Vault Contributor** | Código no GitHub Archive Program de 2020 | <table><tr><th>Nível único</th></tr><tr><td align="center"><img src="assets/badges/arctic-code-vault-contributor.png" width="48"></td></tr><tr><td align="center">1</td></tr></table> | ⛔ Aposentada |
+| <img src="assets/badges/mars-2020-contributor.png" alt="Mars 2020 Contributor" width="72"> | **Mars 2020 Contributor** | Código usado pelo helicóptero Ingenuity | <table><tr><th>Nível único</th></tr><tr><td align="center"><img src="assets/badges/mars-2020-contributor.png" width="48"></td></tr><tr><td align="center">1</td></tr></table> | ⛔ Aposentada |
 
-| | Conquista | Situação |
-|---|---|---|
-| ❤️ | **Heart On Your Sleeve** | 🧪 experimental, desativada (reativada por engano em março de 2026) |
-| 🧙 | **Open Sourcerer** | 🧪 experimental, desativada (mesmo incidente) |
-| ✨ | **Finishing Touch** | 🏢 só para quem melhora a interface do próprio GitHub |
-| 🧊 | **Arctic Code Vault Contributor** | ⛔ aposentada (Archive Program de 2020) |
-| 🚁 | **Mars 2020 Contributor** | ⛔ aposentada (missão Ingenuity) |
-| 🛰️ | **Proxima Pioneer / Staffshipper / Staffuser** | 🏢 só funcionários do GitHub |
+Também ocultas ou internas: **Finishing Touch** (PRs que melhoram a interface do
+próprio GitHub) e **Proxima Pioneer / Staffshipper / Staffuser** (só funcionários
+do GitHub). Detalhes e os *highlights* do perfil (PRO, Developer Program Member, …)
+em [retired-and-secret.md](achievements/retired-and-secret.md) · catálogo em
+formato de dados em [`data/achievements.json`](data/achievements.json).
 
-Detalhes e os *highlights* do perfil (PRO, Developer Program Member, …) em
-[retired-and-secret.md](achievements/retired-and-secret.md). Catálogo em
-formato de dados: [`data/achievements.json`](data/achievements.json).
+<br>
 
 ## 🚀 Começando
 
 ### 1. Pré-requisitos
 
-- [GitHub CLI](https://cli.github.com) (`gh`), `git`, `bash` e `curl` (macOS, Linux ou WSL)
-- Um agente de IA que rode comandos no terminal — ou só o seu terminal
-- Conquistas visíveis no perfil: **Settings → Public profile → ✅ Show Achievements on my profile**
-
-### 2. Instalação
-
-```bash
-git clone https://github.com/ikerbrandao/Github-Achivments-Unlocker--GAU-.git gau
-```
-
-```bash
-cd gau
-```
+- [GitHub CLI](https://cli.github.com) (`gh`), `git`, `bash`, `curl` — macOS, Linux ou WSL
+- Login feito com o escopo `repo`:
 
 ```bash
 gh auth login --scopes repo
 ```
 
-```bash
-scripts/gau.sh preflight
-```
+### 2. Crie seu repositório alvo
 
-### 3. Abra o agente na pasta `gau` e cole um prompt
+Acesse **[github.com/new](https://github.com/new)** → dê um nome (ex.: `minhas-conquistas`)
+→ **Public** → ✅ *Add a README file* → **Create repository**.
+
+### 3. Cole um prompt no seu agente
+
+Troque `SEU_LOGIN/minhas-conquistas` pelo seu repositório. Pode ser em qualquer
+pasta: o agente clona o GAU em `~/.gau/repo` sozinho.
 
 <details open>
-<summary><b>🎁 Pacote inicial — Quickdraw + YOLO + Pull Shark</b></summary>
+<summary><b>📅 Campanha completa em 7 dias (recomendado)</b></summary>
 
 ```text
-Use a skill github-achievements deste repositório (.claude/skills/github-achievements/SKILL.md).
-Rode o preflight e depois desbloqueie o pacote inicial na minha conta: Quickdraw,
-YOLO e o nível base do Pull Shark, usando meu repositório sandbox "gau-playground".
-Me mostre o plano e espere meu "sim" antes de criar qualquer coisa.
-No final, verifique meu perfil e me dê uma tabela com o que foi desbloqueado.
+Use o GAU (https://github.com/ikerbrandao/Github-Achivments-Unlocker--GAU-) como kit:
+clone em ~/.gau/repo e siga .claude/skills/github-achievements/SKILL.md.
+Meu repositório alvo é SEU_LOGIN/minhas-conquistas.
+Rode o preflight e monte uma campanha de 7 dias com todas as conquistas que o GAU
+automatiza (Quickdraw, YOLO, Pull Shark até o Bronze). Me mostre o plano e espere meu "sim".
+Depois rode a parte de hoje e agende os próximos dias no seu agendador, se você tiver um;
+se não tiver, me dê a linha do crontab.
 ```
 </details>
 
 <details>
-<summary><b>🎯 Uma conquista só</b></summary>
+<summary><b>🔁 Continuação diária (se você roda a campanha na mão)</b></summary>
 
 ```text
-Use a skill github-achievements para desbloquear o Quickdraw na minha conta do GitHub.
-Faça antes um --dry-run e me mostre o que vai acontecer.
+Continue minha campanha do GAU em SEU_LOGIN/minhas-conquistas (kit em ~/.gau/repo):
+rode "campaign next" e depois me mostre "campaign status".
+```
+</details>
+
+<details>
+<summary><b>⚡ Pacote inicial agora — Quickdraw + YOLO + Pull Shark</b></summary>
+
+```text
+Use o GAU (https://github.com/ikerbrandao/Github-Achivments-Unlocker--GAU-): clone em
+~/.gau/repo e siga .claude/skills/github-achievements/SKILL.md.
+No meu repositório SEU_LOGIN/minhas-conquistas, rode o pacote inicial agora:
+Quickdraw, YOLO e o nível base do Pull Shark. Faça um dry-run antes e espere meu "sim".
 ```
 </details>
 
@@ -121,18 +143,9 @@ Faça antes um --dry-run e me mostre o que vai acontecer.
 <summary><b>🧑‍🤝‍🧑 Pair Extraordinaire com um amigo</b></summary>
 
 ```text
-Use a skill github-achievements para desbloquear o Pair Extraordinaire.
+Use o GAU (kit em ~/.gau/repo, skill .claude/skills/github-achievements/SKILL.md).
+Adicione o Pair Extraordinaire à minha campanha em SEU_LOGIN/minhas-conquistas, 10 PRs em 7 dias.
 Meu coautor é @LOGIN_DO_AMIGO e ele concordou em ser creditado.
-```
-</details>
-
-<details>
-<summary><b>🦈 Pull Shark Bronze (16 PRs mesclados)</b></summary>
-
-```text
-Use a skill github-achievements. Veja quantos pull requests mesclados eu já tenho
-e rode o Pull Shark até o nível Bronze (16) no gau-playground, com 5 segundos
-entre cada pull request.
 ```
 </details>
 
@@ -140,10 +153,9 @@ entre cada pull request.
 <summary><b>🧠 Galaxy Brain (guiada)</b></summary>
 
 ```text
-Use a skill github-achievements para me ajudar a conseguir o Galaxy Brain. Eu sei
-TypeScript e React. Encontre 5 perguntas sem resposta nas categorias Q&A do
-GitHub Discussions que eu consiga responder e escreva rascunhos para eu revisar.
-Não publique nada.
+Use a skill github-achievements do GAU para me ajudar a conseguir o Galaxy Brain. Eu sei
+TypeScript e React. Encontre 5 perguntas sem resposta nas categorias Q&A do GitHub
+Discussions que eu consiga responder e escreva rascunhos para eu revisar. Não publique nada.
 ```
 </details>
 
@@ -151,58 +163,96 @@ Não publique nada.
 <summary><b>📊 Ver meu progresso</b></summary>
 
 ```text
-Use a skill github-achievements para verificar quais conquistas aparecem no meu
-perfil e me diga quais ainda posso desbloquear com o GAU.
+Use a skill github-achievements do GAU: mostre o status da minha campanha em
+SEU_LOGIN/minhas-conquistas e quais conquistas meu perfil já mostra.
 ```
 </details>
 
-> **Seu agente não suporta skills?** Comece o prompt com
-> *"Leia `.claude/skills/github-achievements/SKILL.md` e siga as instruções."* —
-> o [`AGENTS.md`](AGENTS.md) já aponta agentes como Codex e Cursor para lá.
+<br>
 
-### Quer a skill disponível em qualquer pasta?
+## 📅 Modo campanha
+
+A campanha divide o trabalho ao longo de vários dias em vez de fazer tudo de uma
+vez. O plano fica salvo **no seu repositório** (`.gau/campaign.conf`) e o progresso
+é lido das issues e pull requests dele, então o `next` pode rodar de qualquer
+máquina e quantas vezes quiser no dia — ele só faz o que ainda falta.
+
+| Dia | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+| --- | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
+| ⚡ Quickdraw | 1 | | | | | | |
+| 🤠 YOLO | 1 | | | | | | |
+| 🦈 Pull Shark (16) | 3 | 3 | 2 | 2 | 2 | 2 | 2 |
 
 ```bash
-mkdir -p ~/.claude/skills && cp -r .claude/skills/github-achievements ~/.claude/skills/
+~/.gau/repo/scripts/gau.sh campaign init   --repo SEU_LOGIN/minhas-conquistas --days 7
+~/.gau/repo/scripts/gau.sh campaign next   --repo SEU_LOGIN/minhas-conquistas   # uma vez por dia
+~/.gau/repo/scripts/gau.sh campaign status --repo SEU_LOGIN/minhas-conquistas
+~/.gau/repo/scripts/gau.sh campaign cron   --repo SEU_LOGIN/minhas-conquistas   # mostra uma linha de crontab
 ```
 
-Fora desta pasta, a skill clona o GAU sozinha em `~/.gau/repo`.
+A execução diária pode vir do seu **crontab**, do **agendador do seu agente** ou
+de **você** colando o prompt diário. O GAU de propósito não usa GitHub Actions
+para isso: os termos do Actions reservam os runners hospedados para trabalho
+ligado ao próprio projeto de software do repositório.
+
+<br>
+
+## 🥇 O GAU consegue maximizar tudo?
+
+Não — e nenhuma ferramenta honesta consegue. Veja onde fica o limite e por quê:
+
+| Conquista | O GAU vai até | O que é preciso além disso |
+| --- | :-: | --- |
+| 🦈 Pull Shark | 🥉 16 PRs | Prata (128) e Ouro (1024) com PRs vazios é atividade inautêntica em massa pelas [Políticas de Uso Aceitável](https://docs.github.com/en/site-policy/acceptable-use-policies/github-acceptable-use-policies) do GitHub — o tipo de coisa que faz contas serem sinalizadas. Contribuições reais contam: todo PR mesclado em qualquer lugar soma. |
+| 🧑‍🤝‍🧑 Pair Extraordinaire | 🥉 10 PRs | Programar em dupla com amigos em trabalho real; conta para os dois. |
+| ⭐ Starstruck | guiada | Pessoas reais dando estrela num projeto. Estrelas compradas ou trocadas são removidas. |
+| 🧠 Galaxy Brain | guiada | Outra pessoa aceitar suas respostas. |
+| 💖 Public Sponsor | guiada | Um patrocínio seu (a partir de US$1). |
+
+<br>
 
 ## 🖥️ Sem agente de IA
 
 Cada playbook é um script comum. Use `--dry-run` para ver cada chamada ao GitHub sem executá-la.
 
 ```bash
-scripts/gau.sh starter                                  # Quickdraw + YOLO + Pull Shark base
-scripts/gau.sh quickdraw
-scripts/gau.sh yolo [--reviewer LOGIN_DO_AMIGO]
-scripts/gau.sh pull-shark --count 16
-scripts/gau.sh pair-extraordinaire --coauthor LOGIN_DO_AMIGO
-scripts/gau.sh check [LOGIN]                            # lista as conquistas de um perfil
+git clone https://github.com/ikerbrandao/Github-Achivments-Unlocker--GAU-.git ~/.gau/repo
+```
+
+```bash
+cd ~/.gau/repo
+```
+
+```bash
+scripts/gau.sh preflight           --repo SEU_LOGIN/minhas-conquistas
+scripts/gau.sh starter             --repo SEU_LOGIN/minhas-conquistas
+scripts/gau.sh quickdraw           --repo SEU_LOGIN/minhas-conquistas
+scripts/gau.sh yolo                --repo SEU_LOGIN/minhas-conquistas [--reviewer AMIGO]
+scripts/gau.sh pull-shark          --repo SEU_LOGIN/minhas-conquistas --count 16
+scripts/gau.sh pair-extraordinaire --repo SEU_LOGIN/minhas-conquistas --coauthor AMIGO
+scripts/gau.sh campaign <init|next|status|cron> --repo SEU_LOGIN/minhas-conquistas
+scripts/gau.sh check [LOGIN]
 ```
 
 | Flag | Significado |
 |---|---|
-| `--repo NOME` | repositório sandbox (padrão `gau-playground`, criado se não existir) |
-| `--private` | cria o sandbox como privado (público conta de forma mais confiável) |
+| `--repo DONO/NOME` | seu repositório alvo (precisa ser seu; criado se não existir) |
+| `--private` | cria o alvo como privado se ele não existir (público conta de forma mais confiável) |
 | `--sleep N` | segundos entre chamadas de escrita (padrão 3) |
 | `--dry-run` | mostra cada chamada da API em vez de executar |
 | `-y, --yes` | pula a confirmação |
 
-## 🛡️ Segurança em primeiro lugar
+<br>
 
-O GAU foi feito para manter sua conta em dia:
+## 🛡️ Segurança
 
-- ✅ Age **somente** num repositório seu; nunca mexe em projetos de outras pessoas.
+- ✅ Escreve **só** no repositório que você indicar, e só se ele for seu.
 - ✅ Usa o login que você já tem no `gh`; o GAU nunca exibe nem guarda tokens.
-- ✅ Limita a automação (Pull Shark 16, Pair Extraordinaire 10) e espera entre escritas.
-- ✅ Pergunta antes de criar qualquer coisa; `--dry-run` em tudo.
-- ❌ Nada de contas falsas ou secundárias (o GitHub permite uma conta pessoal gratuita por pessoa).
-- ❌ Nada de troca ou compra de estrelas, respostas publicadas automaticamente ou pagamentos.
+- ✅ Limites (Pull Shark 16, Pair Extraordinaire 10), pausas entre escritas e confirmação antes de tudo.
+- ✅ Tudo o que o GAU cria é identificado como do GAU — nada é disfarçado.
+- ❌ Nada de contas extras (o GitHub permite uma conta pessoal gratuita por pessoa), troca de estrelas, respostas publicadas automaticamente ou pagamentos.
 
-Os níveis mais altos devem vir de trabalho de verdade. O GAU te dá as primeiras
-conquistas e mostra como conseguir o resto de forma legítima. Veja as
-[Políticas de Uso Aceitável](https://docs.github.com/en/site-policy/acceptable-use-policies/github-acceptable-use-policies) do GitHub.
+<br>
 
 ## 📁 Estrutura do projeto
 
@@ -211,14 +261,19 @@ conquistas e mostra como conseguir o resto de forma legítima. Veja as
 ├── .claude/skills/github-achievements/SKILL.md   # a skill do agente (comece aqui)
 ├── AGENTS.md                                     # ponteiro para outros agentes
 ├── achievements/                                 # um playbook por conquista
+├── assets/badges/                                # artes das conquistas
 ├── data/achievements.json                        # catálogo em formato de dados
 ├── scripts/
 │   ├── gau.sh                                    # ponto de entrada
+│   ├── campaign.sh                               # plano de vários dias: init / next / status / cron
 │   ├── preflight.sh  check.sh                    # somente leitura
 │   ├── quickdraw.sh  yolo.sh  pull-shark.sh  pair-extraordinaire.sh
 │   └── lib.sh                                    # funções comuns (gh api REST)
-└── tests/smoke.sh                                # testes offline em dry-run
+├── tests/smoke.sh                                # testes offline em dry-run
+└── tools/readme/                                 # gerador dos READMEs (edite os templates aqui)
 ```
+
+<br>
 
 ## ❓ Perguntas frequentes
 
@@ -226,25 +281,23 @@ conquistas e mostra como conseguir o resto de forma legítima. Veja as
 <summary><b>Rodei um playbook e a conquista não apareceu.</b></summary>
 
 As conquistas são calculadas de forma assíncrona: normalmente minutos, às vezes
-algumas horas. Confira se elas estão visíveis nas configurações do perfil e se
-o sandbox é público. No YOLO, rode de novo com `--reviewer` e um amigo que seja
-colaborador do repositório.
+horas. Confira se elas estão visíveis nas configurações do perfil e se o alvo é
+público. No YOLO, rode de novo com `--reviewer` e um amigo que seja colaborador
+do repositório.
 </details>
 
 <details>
-<summary><b>Isso é permitido?</b></summary>
+<summary><b>Posso apagar o repositório depois?</b></summary>
 
-Abrir e mesclar pull requests e fechar issues no seu próprio repositório é uso
-normal do GitHub. Gerar atividade em massa, fazer spam em projetos alheios,
-usar contas falsas ou trocar estrelas não é — por isso o GAU não faz nada disso.
+Espere as conquistas aparecerem. Em geral elas continuam no perfil, mas o GitHub
+não documenta isso, então manter o repositório é a opção mais segura.
 </details>
 
 <details>
-<summary><b>Posso apagar o sandbox depois?</b></summary>
+<summary><b>Meu cron diz que o gh não está logado.</b></summary>
 
-Pode, mas espere as conquistas aparecerem antes. Em geral as conquistas já
-obtidas continuam no perfil, mas o GitHub não documenta isso, então manter o
-repositório é a opção mais segura.
+O cron roda sem o perfil do seu shell. Coloque `gh auth status` na linha do cron
+para conferir, ou exporte `GH_TOKEN` para ele.
 </details>
 
 <details>
@@ -253,14 +306,19 @@ repositório é a opção mais segura.
 Conquistas são um recurso do github.com. O GAU funciona só no github.com.
 </details>
 
+<br>
+
 ## 🗺️ Roadmap
 
 - [x] Playbooks de Quickdraw, YOLO, Pull Shark e Pair Extraordinaire
 - [x] Guias para Galaxy Brain, Starstruck e Public Sponsor
-- [x] Catálogo de conquistas aposentadas/secretas
-- [ ] Painel de progresso (nível atual → próximo nível) no `check`
+- [x] Fluxo com repositório alvo + campanhas de vários dias
+- [x] Catálogo de conquistas aposentadas/secretas com as artes
+- [ ] Barra de progresso (nível atual → próximo) no `check`
 - [ ] Detectar automaticamente a volta das conquistas experimentais
 - [ ] Mais traduções do README
+
+<br>
 
 ## 🤝 Contribuindo
 
@@ -268,17 +326,21 @@ Achou uma conquista nova, um limite que mudou ou uma receita melhor?
 [Abra uma issue](https://github.com/ikerbrandao/Github-Achivments-Unlocker--GAU-/issues/new)
 ou leia o [CONTRIBUTING.md](CONTRIBUTING.md). Se o GAU te ajudou, uma ⭐ ajuda outras pessoas a encontrá-lo.
 
-## 📚 Fontes
+## 📚 Fontes e créditos
 
 O GitHub não publica uma lista oficial de conquistas. O catálogo do GAU foi conferido com:
 
+- [drknzz/GitHub-Achievements](https://github.com/drknzz/GitHub-Achievements) — artes das conquistas (MIT, veja [`assets/badges/LICENSE-drknzz`](assets/badges/LICENSE-drknzz)) e inspiração de layout
 - [Schweinepriester/github-profile-achievements](https://github.com/Schweinepriester/github-profile-achievements) — a lista de referência da comunidade
 - [GitHub Community — incidente das conquistas, 27/03/2026](https://github.com/orgs/community/discussions/190842)
 - [GitHub Community — Como conseguir o YOLO](https://github.com/orgs/community/discussions/19146)
 - [GitHub Community — Pair Extraordinaire](https://github.com/orgs/community/discussions/157912)
-- [githubcity.blog — GitHub Achievements Guide](https://githubcity.blog/github-achievements/)
-- [gh-achievements.vercel.app — All GitHub Achievements](https://gh-achievements.vercel.app/achievements/)
+- [githubcity.blog](https://githubcity.blog/github-achievements/) · [gh-achievements.vercel.app](https://gh-achievements.vercel.app/achievements/)
 
-## 📄 Licença
+Os desenhos das conquistas são do GitHub. O GAU é um projeto da comunidade, sob
+licença [MIT](LICENSE), sem vínculo ou endosso do GitHub.
 
-[MIT](LICENSE). O GAU é um projeto da comunidade, sem vínculo ou endosso do GitHub.
+<div align="center">
+<br>
+<img src="assets/badges/pull-shark-gold.png" width="64"> <img src="assets/badges/pair-extraordinaire-gold.png" width="64"> <img src="assets/badges/galaxy-brain-gold.png" width="64"> <img src="assets/badges/starstruck-gold.png" width="64">
+</div>
