@@ -24,6 +24,7 @@ Commands:
   check [LOGIN]         list achievements on a profile
   progress [LOGIN]      counts and next tier (Pull Shark, Starstruck, Galaxy Brain)
   install-workflow      install the skill that turns your real work into PRs
+  maintain <scan|fix>   real maintenance PRs across your repositories
 
 Run 'scripts/gau.sh <command> --help' for the flags of each command.
 EOF
@@ -31,7 +32,7 @@ EOF
 
 cmd="${1:-}"; [[ $# -gt 0 ]] && shift
 case "$cmd" in
-  preflight|quickdraw|yolo|pull-shark|pair-extraordinaire|check|campaign|progress|install-workflow)
+  preflight|quickdraw|yolo|pull-shark|pair-extraordinaire|check|campaign|progress|install-workflow|maintain)
     exec "$here/$cmd.sh" "$@" ;;
   starter)
     "$here/preflight.sh" "$@"

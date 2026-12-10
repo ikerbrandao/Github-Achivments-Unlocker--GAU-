@@ -102,7 +102,8 @@ These need someone else. Each has a step-by-step tutorial in
 | Achievement | What you do | Tutorial |
 |---|---|---|
 | 🧑‍🤝‍🧑 Pair Extraordinaire (beyond 10) · 🤠 YOLO with a reviewer | set up a friend as collaborator, pairing sessions, review suggestions | `pair-with-a-friend.md` |
-| 🦈 Pull Shark (beyond 16) | find issues in projects they use, guide fork → PR → merge | `contribute-to-bigger-projects.md` |
+| 🦈 Pull Shark (beyond 16) | `gau maintain scan --all`, then `maintain fix` (real maintenance PRs in all their repos); find issues in projects they use | `contribute-to-bigger-projects.md` |
+| 🧑‍🤝‍🧑 Pair Extraordinaire (beyond 10, no friend) | keep AI co-author trailers on real work; Copilot coding agent PRs (reported, not guaranteed) | `pair-with-ai.md` |
 | 🧠 Galaxy Brain | find Q&A discussions they can answer; draft answers **for them to review and post** | `answer-questions.md` |
 | ⭐ Starstruck | improve the README/About of their best project; plan a launch | `grow-stars.md` |
 | 💖 Public Sponsor | find maintainers of their dependencies on https://github.com/sponsors/explore | `sponsor-someone.md` |
@@ -117,7 +118,12 @@ agent ships every real change as an issue and a pull request. Install it with:
 gau install-workflow                         # all projects (Claude Code)
 gau install-workflow --project PATH          # one project, plus AGENTS.md for other agents
 gau progress                                 # counts and next tier
+gau maintain scan --all                      # real maintenance work in every repo they own
+gau maintain fix --all --max 10 --yes        # one PR per fix; add --merge to merge when CI passes
 ```
+
+`maintain fix` opens pull requests in the user's own repositories: show them
+the scan first and get a "yes". Suggest `--merge` only for repositories with CI.
 
 Retired or secret badges: answer from `achievements/retired-and-secret.md`.
 

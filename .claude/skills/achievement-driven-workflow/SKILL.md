@@ -71,6 +71,29 @@ Rule of thumb: if you can describe it in one sentence and it is useful on its
 own, it is one PR. Never open empty, cosmetic-only or duplicate PRs to raise a
 count, and never batch-generate PRs.
 
+### Stacked pull requests for bigger work
+
+A feature that takes more than ~300 changed lines becomes a short stack of
+PRs, each one building and passing tests on its own. This is how many large
+engineering teams work: small changes get better reviews and are easy to revert.
+
+1. Plan the steps with the user, e.g. *data model → API → UI → docs*.
+2. Branch step 1 from the default branch, open its PR, merge it.
+3. Branch step 2 from the updated default branch, and so on.
+   (If the user wants to keep going before a merge, base step 2's branch and PR
+   on step 1's branch; GitHub retargets it to the default branch when step 1 merges.)
+
+The stack is the same work split where a reviewer would split it, so it also
+counts as several merged PRs.
+
+### AI co-authorship
+
+When you write code in a commit, keep the co-author trailer your tool adds
+(Claude Code: `Co-Authored-By: Claude <noreply@anthropic.com>`); do not strip
+it. It is accurate, and community reports say such pairings can count toward
+**Pair Extraordinaire** (not guaranteed). Never add an AI trailer to commits
+the AI did not write. Details: [tutorials/pair-with-ai.md](tutorials/pair-with-ai.md).
+
 ### Issues and Quickdraw
 
 When you notice a problem, file it. If the user then decides it is a
@@ -89,6 +112,8 @@ Bring these up when the moment is right, not every turn.
 | the user worked with someone (call, pairing, their idea or code) | add a `Co-authored-by:` trailer for that person — with their OK | Pair Extraordinaire | [tutorials/pair-with-a-friend.md](tutorials/pair-with-a-friend.md) |
 | users ask questions in issues | enable Discussions with a Q&A category and answer there | Galaxy Brain | [tutorials/answer-questions.md](tutorials/answer-questions.md) |
 | the project works and does something useful | README, demo GIF, topics, a release, a launch post | Starstruck | [tutorials/grow-stars.md](tutorials/grow-stars.md) |
+| start of a session, or once a week | run `~/.gau/repo/scripts/gau.sh maintain scan --all` and offer to open the fixes (`maintain fix`) | Pull Shark | `scripts/maintain.sh` in GAU |
+| the user has a Copilot plan with the coding agent | assign well-scoped issues to Copilot and review its PRs | Pair Extraordinaire | [tutorials/pair-with-ai.md](tutorials/pair-with-ai.md) |
 | the project depends on a maintainer who accepts sponsors | sponsoring them, even US$1 | Public Sponsor | [tutorials/sponsor-someone.md](tutorials/sponsor-someone.md) |
 
 ## Rules

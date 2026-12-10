@@ -2,6 +2,25 @@
 
 All notable changes to GAU are listed here. Dates are UTC.
 
+## [0.4.0] — 2026-12-10
+
+### Added
+- `scripts/gau.sh maintain scan|fix`: finds real maintenance work in every repository
+  the user owns (GitHub Actions on old major versions, missing Dependabot, README or
+  license) and opens one pull request per fix, optionally merging when checks pass.
+  Idempotent: each fix has its own branch and is never proposed twice.
+- Tutorial `pair-with-ai.md`: Pair Extraordinaire from real AI-assisted work
+  (agent co-author trailers, Copilot coding agent), marked as reported, not guaranteed.
+- Workflow skill: stacked pull requests for large features, AI co-author trailers kept
+  on real work, weekly maintenance sweep.
+
+### Changed
+- README rewritten in a plainer style: no emoji, shields, spacers or animated banner;
+  the section for running without an agent was removed.
+
+### Removed
+- `assets/badges/pull-shark-animated.gif`.
+
 ## [0.3.0] — 2026-12-10
 
 ### Added

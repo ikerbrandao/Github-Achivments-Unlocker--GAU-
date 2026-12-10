@@ -38,6 +38,10 @@ PR anywhere on GitHub counts.
 
 ## Beyond Bronze
 
+- Run the maintenance sweep: `scripts/gau.sh maintain scan --all`, then
+  `scripts/gau.sh maintain fix --all`. It finds real work in every repository you
+  own (outdated GitHub Actions, missing Dependabot, README or license) and opens
+  one pull request per fix.
 - Install the **[achievement-driven-workflow](../.claude/skills/achievement-driven-workflow/SKILL.md)**
   skill: your agent ships every real change in your own projects as a pull request.
 - Contribute to projects you use:

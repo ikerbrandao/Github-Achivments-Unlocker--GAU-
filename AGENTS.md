@@ -11,6 +11,7 @@ Cursor, Gemini CLI, Copilot agent mode, ...).
 When the user wants higher tiers from real work on their own projects, use
 [`.claude/skills/achievement-driven-workflow/SKILL.md`](.claude/skills/achievement-driven-workflow/SKILL.md)
 and its `tutorials/` (install it into their project with `scripts/gau.sh install-workflow`).
+`scripts/gau.sh maintain` opens real maintenance pull requests across the user's own repositories.
 
 When changing this repository:
 

@@ -4,7 +4,7 @@
 
 set -euo pipefail
 
-GAU_VERSION="0.3.0"
+GAU_VERSION="0.4.0"
 GAU_DEFAULT_REPO="gau-playground"
 GAU_MARKER_DIR=".gau"
 

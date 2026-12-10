@@ -36,3 +36,7 @@ scripts/gau.sh pair-extraordinaire --repo YOUR_LOGIN/my-achievements --coauthor 
 Silver (24) and Gold (48) come from real pairing. Step-by-step: pairing sessions,
 review suggestions, async co-authoring and a realistic pace —
 **[tutorial: pair with a friend](../.claude/skills/achievement-driven-workflow/tutorials/pair-with-a-friend.md)**.
+
+No friend available? Real work with an AI agent leaves co-author trailers too;
+community reports say some of them count (not guaranteed):
+**[tutorial: pair with an AI agent](../.claude/skills/achievement-driven-workflow/tutorials/pair-with-ai.md)**.

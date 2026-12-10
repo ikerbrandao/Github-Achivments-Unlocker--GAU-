@@ -83,6 +83,24 @@ expect 0 "global install (dry-run)"      env HOME="$tmp/home" $g install-workflo
 expect 1 "install into missing folder"   $g install-workflow --project "$tmp/nope" --yes
 rm -rf "$tmp"
 
+echo "maintain"
+fx=tests/fixtures/maintain-repo
+export GAU_ACTIONS_LATEST="checkout=5 setup-node=5 cache=4 upload-artifact=5"
+expect 0 "maintain scan (local)"         $g maintain scan --local "$fx"
+contains "finds old checkout (v3 and v2)" "actions/checkout v3 v2 -> v5" $g maintain scan --local "$fx"
+contains "finds old sub-action"          "actions/cache v3 -> v4"       $g maintain scan --local "$fx"
+contains "ignores full semver pins"      "6 finding(s)"                 $g maintain scan --local "$fx"
+contains "finds ecosystems"              "npm docker github-actions"    $g maintain scan --local "$fx"
+contains "fix bumps quoted uses"         "release.yaml"                 $g maintain fix --local "$fx" --repo your-login/demo --dry-run
+contains "license only when asked"       "license-mit"                  $g maintain fix --local "$fx" --repo your-login/demo --license mit --dry-run
+contains "respects --max"                "--max 2 reached"              $g maintain fix --local "$fx" --repo your-login/demo --max 2 --dry-run
+expect 0 "only one check"                $g maintain scan --local "$fx" --only readme
+expect 1 "unknown check"                 $g maintain scan --local "$fx" --only stars
+expect 1 "needs a target"                $g maintain scan
+expect 1 "fix --local needs dry-run"     $g maintain fix --local "$fx" --repo your-login/demo --yes
+expect 1 "maintain someone else's repo"  $g maintain fix --repo someone/else --dry-run
+unset GAU_ACTIONS_LATEST
+
 echo "skills"
 for skill in .claude/skills/*/SKILL.md; do
   expect 0 "frontmatter: $skill"         bash -c "head -1 '$skill' | grep -qx -- '---' && grep -q '^name: ' '$skill' && grep -q '^description: ' '$skill'"

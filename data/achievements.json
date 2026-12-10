@@ -49,7 +49,8 @@
         "gold": "assets/badges/pull-shark-gold.png"
       },
       "tutorial": ".claude/skills/achievement-driven-workflow/tutorials/contribute-to-bigger-projects.md",
-      "beyond_automation": "Silver/Gold: real PRs in your own projects (achievement-driven-workflow skill) and upstream contributions."
+      "beyond_automation": "Silver/Gold: maintenance PRs across your repos (scripts/maintain.sh), stacked PRs from real work (achievement-driven-workflow), upstream contributions.",
+      "maintain_script": "scripts/maintain.sh"
     },
     {
       "id": "pair-extraordinaire",
@@ -75,7 +76,10 @@
         "gold": "assets/badges/pair-extraordinaire-gold.png"
       },
       "tutorial": ".claude/skills/achievement-driven-workflow/tutorials/pair-with-a-friend.md",
-      "beyond_automation": "Silver/Gold: real pairing with friends; review suggestions are co-authored."
+      "beyond_automation": "Silver/Gold: pairing with friends; AI co-authored real work and Copilot coding agent PRs are reported to count (unconfirmed).",
+      "tutorials_extra": [
+        ".claude/skills/achievement-driven-workflow/tutorials/pair-with-ai.md"
+      ]
     },
     {
       "id": "galaxy-brain",
