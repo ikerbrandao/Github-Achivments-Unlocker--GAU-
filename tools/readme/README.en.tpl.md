@@ -8,7 +8,7 @@
 
 [![CI](https://github.com/ikerbrandao/Github-Achivments-Unlocker--GAU-/actions/workflows/ci.yml/badge.svg)](https://github.com/ikerbrandao/Github-Achivments-Unlocker--GAU-/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-![Version](https://img.shields.io/badge/version-0.2.0-informational)
+![Version](https://img.shields.io/badge/version-0.3.0-informational)
 ![Automated](https://img.shields.io/badge/automated-4%20achievements-brightgreen)
 ![Works with](https://img.shields.io/badge/works%20with-Claude%20Code%20·%20Codex%20·%20Cursor%20·%20Gemini%20CLI-8A2BE2)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-ff69b4.svg)](CONTRIBUTING.md)
@@ -136,6 +136,18 @@ My co-author is @FRIEND_LOGIN and they agreed to be credited.
 </details>
 
 <details>
+<summary><b>🛠️ Level up while coding your own project</b></summary>
+
+```text
+Clone GAU (https://github.com/ikerbrandao/Github-Achivments-Unlocker--GAU-) to ~/.gau/repo
+and install its achievement-driven-workflow skill into this project
+(~/.gau/repo/scripts/gau.sh install-workflow --project .).
+From now on, ship every real change we make here as an issue (when useful) and a pull request.
+Show me my progress with "gau.sh progress" at the end of the session.
+```
+</details>
+
+<details>
 <summary><b>🧠 Galaxy Brain (guided)</b></summary>
 
 ```text
@@ -183,17 +195,46 @@ repository's own software project.
 
 <br>
 
-## 🥇 Can GAU max out everything?
+## 🥇 Max out every tier
 
-No, and no honest tool can. Here is where the line is and why:
+GAU's scripts get you the first tiers fast. The top tiers are earned from real
+work — and GAU ships the tools for that too: a second skill that turns your
+everyday coding into pull requests, and step-by-step tutorials for everything
+that needs another person.
 
-| Achievement | GAU goes up to | What it takes beyond that |
-| --- | :-: | --- |
-| 🦈 Pull Shark | 🥉 16 PRs | Silver (128) and Gold (1024) from empty PRs is bulk inauthentic activity under GitHub's [Acceptable Use Policies](https://docs.github.com/en/site-policy/acceptable-use-policies/github-acceptable-use-policies) — the kind that gets accounts flagged. Real contributions count: every merged PR anywhere adds up. |
-| 🧑‍🤝‍🧑 Pair Extraordinaire | 🥉 10 PRs | Pair with friends on real work; it counts for both of you. |
-| ⭐ Starstruck | guided | Real people starring a project. Bought or traded stars get removed. |
-| 🧠 Galaxy Brain | guided | Someone else accepting your answers. |
-| 💖 Public Sponsor | guided | A sponsorship from you (from US$1). |
+| Achievement | 🤖 GAU scripts | 🛠️ Workflow skill (your projects) | 👥 With other people | Tutorial |
+| --- | :-: | :-: | :-: | :-: |
+| ⚡ Quickdraw | ✅ | ✅ naturally | — | [playbook](achievements/quickdraw.md) |
+| 🤠 YOLO | ✅ | ✅ naturally | optional reviewer | [pair with a friend](.claude/skills/achievement-driven-workflow/tutorials/pair-with-a-friend.md#part-5--yolo-with-a-friend) |
+| 🦈 Pull Shark | 🥉 16 | 🥈 128 · 🥇 1024 over time | upstream PRs | [contribute to bigger projects](.claude/skills/achievement-driven-workflow/tutorials/contribute-to-bigger-projects.md) |
+| 🧑‍🤝‍🧑 Pair Extraordinaire | 🥉 10 | co-author trailers | 🥈 24 · 🥇 48 pairing | [pair with a friend](.claude/skills/achievement-driven-workflow/tutorials/pair-with-a-friend.md) |
+| 🧠 Galaxy Brain | — | Discussions in your project | answers accepted by askers | [answer questions](.claude/skills/achievement-driven-workflow/tutorials/answer-questions.md) |
+| ⭐ Starstruck | — | a project worth starring | people who use it | [grow stars](.claude/skills/achievement-driven-workflow/tutorials/grow-stars.md) |
+| 💖 Public Sponsor | — | — | you sponsor someone | [sponsor someone](.claude/skills/achievement-driven-workflow/tutorials/sponsor-someone.md) |
+
+Why the scripts stop at Bronze: Silver and Gold from empty PRs would be bulk
+inauthentic activity under GitHub's
+[Acceptable Use Policies](https://docs.github.com/en/site-policy/acceptable-use-policies/github-acceptable-use-policies) —
+the kind that gets accounts flagged. Real PRs count just the same.
+
+### 🛠️ The workflow skill — level up while you code
+
+Install it once; from then on, the agent you code with delivers every real
+change the way good open source projects do: an issue when it helps, a branch,
+a pull request with a real description, a merge. Pairing gets a co-author
+trailer (with consent). When a dependency is broken, it suggests fixing it
+upstream.
+
+```bash
+~/.gau/repo/scripts/gau.sh install-workflow                         # all projects (Claude Code)
+~/.gau/repo/scripts/gau.sh install-workflow --project ~/code/my-app  # one project + AGENTS.md for other agents
+~/.gau/repo/scripts/gau.sh progress                                 # counts and next tier
+```
+
+```text
+Use the achievement-driven-workflow skill while we work on this project:
+every change we make today goes through an issue (when useful) and a pull request.
+```
 
 <br>
 
@@ -218,6 +259,8 @@ scripts/gau.sh pull-shark          --repo YOUR_LOGIN/my-achievements --count 16
 scripts/gau.sh pair-extraordinaire --repo YOUR_LOGIN/my-achievements --coauthor FRIEND
 scripts/gau.sh campaign <init|next|status|cron> --repo YOUR_LOGIN/my-achievements
 scripts/gau.sh check [LOGIN]
+scripts/gau.sh progress [LOGIN]
+scripts/gau.sh install-workflow [--project PATH]
 ```
 
 | Flag | Meaning |
@@ -244,7 +287,11 @@ scripts/gau.sh check [LOGIN]
 
 ```text
 .
-├── .claude/skills/github-achievements/SKILL.md   # the agent skill (start here)
+├── .claude/skills/
+│   ├── github-achievements/SKILL.md              # skill 1: unlock achievements (start here)
+│   └── achievement-driven-workflow/              # skill 2: real work → PRs, while you code
+│       ├── SKILL.md
+│       └── tutorials/                            # pair, contribute, answer, grow stars, sponsor
 ├── AGENTS.md                                     # pointer for other AI agents
 ├── achievements/                                 # one playbook per achievement
 ├── assets/badges/                                # badge artwork
@@ -252,7 +299,8 @@ scripts/gau.sh check [LOGIN]
 ├── scripts/
 │   ├── gau.sh                                    # entry point
 │   ├── campaign.sh                               # multi-day plan: init / next / status / cron
-│   ├── preflight.sh  check.sh                    # read-only
+│   ├── preflight.sh  check.sh  progress.sh       # read-only
+│   ├── install-workflow.sh                       # installs skill 2 into your projects
 │   ├── quickdraw.sh  yolo.sh  pull-shark.sh  pair-extraordinaire.sh
 │   └── lib.sh                                    # shared helpers (gh api REST)
 ├── tests/smoke.sh                                # offline dry-run tests
@@ -300,7 +348,8 @@ Achievements are a github.com feature. GAU targets github.com only.
 - [x] Guided Galaxy Brain, Starstruck, Public Sponsor
 - [x] Target repository flow + multi-day campaigns
 - [x] Retired/secret badge catalog with artwork
-- [ ] Progress bar (current tier → next tier) in `check`
+- [x] Progress (current count → next tier) with `progress`
+- [x] Workflow skill + tutorials for every achievement that needs other people
 - [ ] Auto-detect when experimental badges come back
 - [ ] More README translations
 

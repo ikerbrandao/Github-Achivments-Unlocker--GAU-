@@ -8,7 +8,7 @@
 
 [![CI](https://github.com/ikerbrandao/Github-Achivments-Unlocker--GAU-/actions/workflows/ci.yml/badge.svg)](https://github.com/ikerbrandao/Github-Achivments-Unlocker--GAU-/actions/workflows/ci.yml)
 [![Licença: MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-blue.svg)](LICENSE)
-![Versão](https://img.shields.io/badge/vers%C3%A3o-0.2.0-informational)
+![Versão](https://img.shields.io/badge/vers%C3%A3o-0.3.0-informational)
 ![Automatizadas](https://img.shields.io/badge/automatizadas-4%20conquistas-brightgreen)
 ![Funciona com](https://img.shields.io/badge/funciona%20com-Claude%20Code%20·%20Codex%20·%20Cursor%20·%20Gemini%20CLI-8A2BE2)
 [![PRs bem-vindos](https://img.shields.io/badge/PRs-bem--vindos-ff69b4.svg)](CONTRIBUTING.md)
@@ -56,16 +56,16 @@ que foi feito pelo GAU.
 | :-: | :-: | :-: | :-: | :-: |
 | <img src="assets/badges/quickdraw.png" alt="Quickdraw" width="72"> | **Quickdraw** | Fechar uma issue ou PR até 5 minutos depois de abrir | <table><tr><th>Nível único</th></tr><tr><td align="center"><img src="assets/badges/quickdraw.png" width="48"></td></tr><tr><td align="center">1</td></tr></table> | 🟢 Automática |
 | <img src="assets/badges/yolo.png" alt="YOLO" width="72"> | **YOLO** | Fazer merge de um PR sem code review | <table><tr><th>Nível único</th></tr><tr><td align="center"><img src="assets/badges/yolo.png" width="48"></td></tr><tr><td align="center">1</td></tr></table> | 🟢 Automática |
-| <img src="assets/badges/pull-shark.png" alt="Pull Shark" width="72"> | **Pull Shark** | Ter pull requests mesclados | <table><tr><th>Padrão</th><th>🥉 Bronze</th><th>🥈 Prata</th><th>🥇 Ouro</th></tr><tr><td align="center"><img src="assets/badges/pull-shark.png" width="48"></td><td align="center"><img src="assets/badges/pull-shark-bronze.png" width="48"></td><td align="center"><img src="assets/badges/pull-shark-silver.png" width="48"></td><td align="center"><img src="assets/badges/pull-shark-gold.png" width="48"></td></tr><tr><td align="center">2</td><td align="center">16</td><td align="center">128</td><td align="center">1024</td></tr></table> | 🟢 até 🥉 Bronze |
-| <img src="assets/badges/pair-extraordinaire.png" alt="Pair Extraordinaire" width="72"> | **Pair Extraordinaire** | Ser coautor de um PR mesclado (com um amigo que concordou) | <table><tr><th>Padrão</th><th>🥉 Bronze</th><th>🥈 Prata</th><th>🥇 Ouro</th></tr><tr><td align="center"><img src="assets/badges/pair-extraordinaire.png" width="48"></td><td align="center"><img src="assets/badges/pair-extraordinaire-bronze.png" width="48"></td><td align="center"><img src="assets/badges/pair-extraordinaire-silver.png" width="48"></td><td align="center"><img src="assets/badges/pair-extraordinaire-gold.png" width="48"></td></tr><tr><td align="center">1</td><td align="center">10</td><td align="center">24</td><td align="center">48</td></tr></table> | 🟢 até 🥉 Bronze |
+| <img src="assets/badges/pull-shark.png" alt="Pull Shark" width="72"> | **Pull Shark** | Ter pull requests mesclados | <table><tr><th>Padrão</th><th>🥉 Bronze</th><th>🥈 Prata</th><th>🥇 Ouro</th></tr><tr><td align="center"><img src="assets/badges/pull-shark.png" width="48"></td><td align="center"><img src="assets/badges/pull-shark-bronze.png" width="48"></td><td align="center"><img src="assets/badges/pull-shark-silver.png" width="48"></td><td align="center"><img src="assets/badges/pull-shark-gold.png" width="48"></td></tr><tr><td align="center">2</td><td align="center">16</td><td align="center">128</td><td align="center">1024</td></tr></table> | 🟢 até 🥉 Bronze<br>🛠️ 🥈🥇 com a <a href=".claude/skills/achievement-driven-workflow/SKILL.md">skill de workflow</a><br>+ <a href=".claude/skills/achievement-driven-workflow/tutorials/contribute-to-bigger-projects.md">guia de open source</a> |
+| <img src="assets/badges/pair-extraordinaire.png" alt="Pair Extraordinaire" width="72"> | **Pair Extraordinaire** | Ser coautor de um PR mesclado (com um amigo que concordou) | <table><tr><th>Padrão</th><th>🥉 Bronze</th><th>🥈 Prata</th><th>🥇 Ouro</th></tr><tr><td align="center"><img src="assets/badges/pair-extraordinaire.png" width="48"></td><td align="center"><img src="assets/badges/pair-extraordinaire-bronze.png" width="48"></td><td align="center"><img src="assets/badges/pair-extraordinaire-silver.png" width="48"></td><td align="center"><img src="assets/badges/pair-extraordinaire-gold.png" width="48"></td></tr><tr><td align="center">1</td><td align="center">10</td><td align="center">24</td><td align="center">48</td></tr></table> | 🟢 até 🥉 Bronze<br>👥 🥈🥇 <a href=".claude/skills/achievement-driven-workflow/tutorials/pair-with-a-friend.md">com um amigo</a> |
 
 ### 🧭 Guiadas — o agente ajuda, você age
 
 | Badge | Conquista | Como conseguir | Níveis | GAU |
 | :-: | :-: | :-: | :-: | :-: |
-| <img src="assets/badges/galaxy-brain.png" alt="Galaxy Brain" width="72"> | **Galaxy Brain** | Respostas aceitas no GitHub Discussions | <table><tr><th>Padrão</th><th>🥉 Bronze</th><th>🥈 Prata</th><th>🥇 Ouro</th></tr><tr><td align="center"><img src="assets/badges/galaxy-brain.png" width="48"></td><td align="center"><img src="assets/badges/galaxy-brain-bronze.png" width="48"></td><td align="center"><img src="assets/badges/galaxy-brain-silver.png" width="48"></td><td align="center"><img src="assets/badges/galaxy-brain-gold.png" width="48"></td></tr><tr><td align="center">2</td><td align="center">8</td><td align="center">16</td><td align="center">32</td></tr></table> | 🟡 Guiada |
-| <img src="assets/badges/starstruck.png" alt="Starstruck" width="72"> | **Starstruck** | Um repositório seu recebe estrelas | <table><tr><th>Padrão</th><th>🥉 Bronze</th><th>🥈 Prata</th><th>🥇 Ouro</th></tr><tr><td align="center"><img src="assets/badges/starstruck.png" width="48"></td><td align="center"><img src="assets/badges/starstruck-bronze.png" width="48"></td><td align="center"><img src="assets/badges/starstruck-silver.png" width="48"></td><td align="center"><img src="assets/badges/starstruck-gold.png" width="48"></td></tr><tr><td align="center">16</td><td align="center">128</td><td align="center">512</td><td align="center">4096</td></tr></table> | 🟡 Guiada |
-| <img src="assets/badges/public-sponsor.png" alt="Public Sponsor" width="72"> | **Public Sponsor** | Patrocinar alguém pelo GitHub Sponsors | <table><tr><th>Nível único</th></tr><tr><td align="center"><img src="assets/badges/public-sponsor.png" width="48"></td></tr><tr><td align="center">1</td></tr></table> | 🟡 Guiada |
+| <img src="assets/badges/galaxy-brain.png" alt="Galaxy Brain" width="72"> | **Galaxy Brain** | Respostas aceitas no GitHub Discussions | <table><tr><th>Padrão</th><th>🥉 Bronze</th><th>🥈 Prata</th><th>🥇 Ouro</th></tr><tr><td align="center"><img src="assets/badges/galaxy-brain.png" width="48"></td><td align="center"><img src="assets/badges/galaxy-brain-bronze.png" width="48"></td><td align="center"><img src="assets/badges/galaxy-brain-silver.png" width="48"></td><td align="center"><img src="assets/badges/galaxy-brain-gold.png" width="48"></td></tr><tr><td align="center">2</td><td align="center">8</td><td align="center">16</td><td align="center">32</td></tr></table> | 🟡 <a href=".claude/skills/achievement-driven-workflow/tutorials/answer-questions.md">Tutorial</a> |
+| <img src="assets/badges/starstruck.png" alt="Starstruck" width="72"> | **Starstruck** | Um repositório seu recebe estrelas | <table><tr><th>Padrão</th><th>🥉 Bronze</th><th>🥈 Prata</th><th>🥇 Ouro</th></tr><tr><td align="center"><img src="assets/badges/starstruck.png" width="48"></td><td align="center"><img src="assets/badges/starstruck-bronze.png" width="48"></td><td align="center"><img src="assets/badges/starstruck-silver.png" width="48"></td><td align="center"><img src="assets/badges/starstruck-gold.png" width="48"></td></tr><tr><td align="center">16</td><td align="center">128</td><td align="center">512</td><td align="center">4096</td></tr></table> | 🟡 <a href=".claude/skills/achievement-driven-workflow/tutorials/grow-stars.md">Tutorial</a> |
+| <img src="assets/badges/public-sponsor.png" alt="Public Sponsor" width="72"> | **Public Sponsor** | Patrocinar alguém pelo GitHub Sponsors | <table><tr><th>Nível único</th></tr><tr><td align="center"><img src="assets/badges/public-sponsor.png" width="48"></td></tr><tr><td align="center">1</td></tr></table> | 🟡 <a href=".claude/skills/achievement-driven-workflow/tutorials/sponsor-someone.md">Tutorial</a> |
 
 ### 🔒 Impossíveis de obter hoje
 
@@ -150,6 +150,18 @@ Meu coautor é @LOGIN_DO_AMIGO e ele concordou em ser creditado.
 </details>
 
 <details>
+<summary><b>🛠️ Suba de nível programando seu próprio projeto</b></summary>
+
+```text
+Clone o GAU (https://github.com/ikerbrandao/Github-Achivments-Unlocker--GAU-) em ~/.gau/repo
+e instale a skill achievement-driven-workflow neste projeto
+(~/.gau/repo/scripts/gau.sh install-workflow --project .).
+A partir de agora, entregue cada mudança real que fizermos aqui como uma issue (quando fizer
+sentido) e um pull request. No fim da sessão, me mostre meu progresso com "gau.sh progress".
+```
+</details>
+
+<details>
 <summary><b>🧠 Galaxy Brain (guiada)</b></summary>
 
 ```text
@@ -197,17 +209,48 @@ ligado ao próprio projeto de software do repositório.
 
 <br>
 
-## 🥇 O GAU consegue maximizar tudo?
+## 🥇 Maximize todos os níveis
 
-Não — e nenhuma ferramenta honesta consegue. Veja onde fica o limite e por quê:
+Os scripts do GAU te dão os primeiros níveis rápido. Os níveis mais altos vêm de
+trabalho real — e o GAU também traz as ferramentas para isso: uma segunda skill
+que transforma seu dia a dia de programação em pull requests, e tutoriais passo
+a passo para tudo o que precisa de outra pessoa.
 
-| Conquista | O GAU vai até | O que é preciso além disso |
-| --- | :-: | --- |
-| 🦈 Pull Shark | 🥉 16 PRs | Prata (128) e Ouro (1024) com PRs vazios é atividade inautêntica em massa pelas [Políticas de Uso Aceitável](https://docs.github.com/en/site-policy/acceptable-use-policies/github-acceptable-use-policies) do GitHub — o tipo de coisa que faz contas serem sinalizadas. Contribuições reais contam: todo PR mesclado em qualquer lugar soma. |
-| 🧑‍🤝‍🧑 Pair Extraordinaire | 🥉 10 PRs | Programar em dupla com amigos em trabalho real; conta para os dois. |
-| ⭐ Starstruck | guiada | Pessoas reais dando estrela num projeto. Estrelas compradas ou trocadas são removidas. |
-| 🧠 Galaxy Brain | guiada | Outra pessoa aceitar suas respostas. |
-| 💖 Public Sponsor | guiada | Um patrocínio seu (a partir de US$1). |
+| Conquista | 🤖 Scripts do GAU | 🛠️ Skill de workflow (seus projetos) | 👥 Com outras pessoas | Tutorial |
+| --- | :-: | :-: | :-: | :-: |
+| ⚡ Quickdraw | ✅ | ✅ naturalmente | — | [playbook](achievements/quickdraw.md) |
+| 🤠 YOLO | ✅ | ✅ naturalmente | revisor opcional | [programar com um amigo](.claude/skills/achievement-driven-workflow/tutorials/pair-with-a-friend.md#part-5--yolo-with-a-friend) |
+| 🦈 Pull Shark | 🥉 16 | 🥈 128 · 🥇 1024 com o tempo | PRs em outros projetos | [contribuir com projetos maiores](.claude/skills/achievement-driven-workflow/tutorials/contribute-to-bigger-projects.md) |
+| 🧑‍🤝‍🧑 Pair Extraordinaire | 🥉 10 | trailers de coautoria | 🥈 24 · 🥇 48 programando em dupla | [programar com um amigo](.claude/skills/achievement-driven-workflow/tutorials/pair-with-a-friend.md) |
+| 🧠 Galaxy Brain | — | Discussions no seu projeto | respostas aceitas por quem perguntou | [responder perguntas](.claude/skills/achievement-driven-workflow/tutorials/answer-questions.md) |
+| ⭐ Starstruck | — | um projeto que mereça estrelas | pessoas que usam | [ganhar estrelas](.claude/skills/achievement-driven-workflow/tutorials/grow-stars.md) |
+| 💖 Public Sponsor | — | — | você patrocina alguém | [patrocinar alguém](.claude/skills/achievement-driven-workflow/tutorials/sponsor-someone.md) |
+
+Os tutoriais estão em inglês; peça ao seu agente para te guiar em português.
+
+Por que os scripts param no Bronze: Prata e Ouro com PRs vazios seriam atividade
+inautêntica em massa pelas
+[Políticas de Uso Aceitável](https://docs.github.com/en/site-policy/acceptable-use-policies/github-acceptable-use-policies)
+do GitHub — o tipo de coisa que faz contas serem sinalizadas. PRs reais contam do mesmo jeito.
+
+### 🛠️ A skill de workflow — suba de nível enquanto programa
+
+Instale uma vez; a partir daí, o agente com quem você programa entrega cada
+mudança real como fazem os bons projetos open source: uma issue quando ajuda,
+uma branch, um pull request com descrição de verdade, um merge. Programou em
+dupla? Entra o trailer de coautoria (com o consentimento da pessoa). Achou um
+bug numa dependência? Ele sugere corrigir no projeto original.
+
+```bash
+~/.gau/repo/scripts/gau.sh install-workflow                         # todos os projetos (Claude Code)
+~/.gau/repo/scripts/gau.sh install-workflow --project ~/code/meu-app  # um projeto + AGENTS.md para outros agentes
+~/.gau/repo/scripts/gau.sh progress                                 # contagens e próximo nível
+```
+
+```text
+Use a skill achievement-driven-workflow enquanto trabalhamos neste projeto:
+toda mudança de hoje passa por uma issue (quando fizer sentido) e por um pull request.
+```
 
 <br>
 
@@ -232,6 +275,8 @@ scripts/gau.sh pull-shark          --repo SEU_LOGIN/minhas-conquistas --count 16
 scripts/gau.sh pair-extraordinaire --repo SEU_LOGIN/minhas-conquistas --coauthor AMIGO
 scripts/gau.sh campaign <init|next|status|cron> --repo SEU_LOGIN/minhas-conquistas
 scripts/gau.sh check [LOGIN]
+scripts/gau.sh progress [LOGIN]
+scripts/gau.sh install-workflow [--project CAMINHO]
 ```
 
 | Flag | Significado |
@@ -258,7 +303,11 @@ scripts/gau.sh check [LOGIN]
 
 ```text
 .
-├── .claude/skills/github-achievements/SKILL.md   # a skill do agente (comece aqui)
+├── .claude/skills/
+│   ├── github-achievements/SKILL.md              # skill 1: desbloquear conquistas (comece aqui)
+│   └── achievement-driven-workflow/              # skill 2: trabalho real → PRs, enquanto você programa
+│       ├── SKILL.md
+│       └── tutorials/                            # dupla, contribuir, responder, estrelas, patrocínio
 ├── AGENTS.md                                     # ponteiro para outros agentes
 ├── achievements/                                 # um playbook por conquista
 ├── assets/badges/                                # artes das conquistas
@@ -266,7 +315,8 @@ scripts/gau.sh check [LOGIN]
 ├── scripts/
 │   ├── gau.sh                                    # ponto de entrada
 │   ├── campaign.sh                               # plano de vários dias: init / next / status / cron
-│   ├── preflight.sh  check.sh                    # somente leitura
+│   ├── preflight.sh  check.sh  progress.sh       # somente leitura
+│   ├── install-workflow.sh                       # instala a skill 2 nos seus projetos
 │   ├── quickdraw.sh  yolo.sh  pull-shark.sh  pair-extraordinaire.sh
 │   └── lib.sh                                    # funções comuns (gh api REST)
 ├── tests/smoke.sh                                # testes offline em dry-run
@@ -314,7 +364,8 @@ Conquistas são um recurso do github.com. O GAU funciona só no github.com.
 - [x] Guias para Galaxy Brain, Starstruck e Public Sponsor
 - [x] Fluxo com repositório alvo + campanhas de vários dias
 - [x] Catálogo de conquistas aposentadas/secretas com as artes
-- [ ] Barra de progresso (nível atual → próximo) no `check`
+- [x] Progresso (contagem atual → próximo nível) com `progress`
+- [x] Skill de workflow + tutoriais para toda conquista que depende de outras pessoas
 - [ ] Detectar automaticamente a volta das conquistas experimentais
 - [ ] Mais traduções do README
 

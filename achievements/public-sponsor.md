@@ -16,3 +16,7 @@ The agent never pays for you. It helps you pick who to sponsor and opens the pag
    monthly tier (often US$1) both work.
 3. Keep the sponsorship **public** (the badge comes from a public sponsorship).
 4. You can cancel a monthly sponsorship later; the badge stays.
+
+## Full tutorial
+
+**[sponsor-someone](../.claude/skills/achievement-driven-workflow/tutorials/sponsor-someone.md)** — every step, in detail.

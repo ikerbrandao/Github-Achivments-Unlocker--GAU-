@@ -24,7 +24,8 @@
       "needs": [
         "optional: a collaborator to request a review from"
       ],
-      "image": "assets/badges/yolo.png"
+      "image": "assets/badges/yolo.png",
+      "tutorial": ".claude/skills/achievement-driven-workflow/tutorials/pair-with-a-friend.md"
     },
     {
       "id": "pull-shark",
@@ -46,7 +47,9 @@
         "bronze": "assets/badges/pull-shark-bronze.png",
         "silver": "assets/badges/pull-shark-silver.png",
         "gold": "assets/badges/pull-shark-gold.png"
-      }
+      },
+      "tutorial": ".claude/skills/achievement-driven-workflow/tutorials/contribute-to-bigger-projects.md",
+      "beyond_automation": "Silver/Gold: real PRs in your own projects (achievement-driven-workflow skill) and upstream contributions."
     },
     {
       "id": "pair-extraordinaire",
@@ -70,7 +73,9 @@
         "bronze": "assets/badges/pair-extraordinaire-bronze.png",
         "silver": "assets/badges/pair-extraordinaire-silver.png",
         "gold": "assets/badges/pair-extraordinaire-gold.png"
-      }
+      },
+      "tutorial": ".claude/skills/achievement-driven-workflow/tutorials/pair-with-a-friend.md",
+      "beyond_automation": "Silver/Gold: real pairing with friends; review suggestions are co-authored."
     },
     {
       "id": "galaxy-brain",
@@ -93,7 +98,9 @@
         "bronze": "assets/badges/galaxy-brain-bronze.png",
         "silver": "assets/badges/galaxy-brain-silver.png",
         "gold": "assets/badges/galaxy-brain-gold.png"
-      }
+      },
+      "tutorial": ".claude/skills/achievement-driven-workflow/tutorials/answer-questions.md",
+      "beyond_automation": "All tiers: answer real questions; the asker marks the answer."
     },
     {
       "id": "starstruck",
@@ -115,7 +122,9 @@
         "bronze": "assets/badges/starstruck-bronze.png",
         "silver": "assets/badges/starstruck-silver.png",
         "gold": "assets/badges/starstruck-gold.png"
-      }
+      },
+      "tutorial": ".claude/skills/achievement-driven-workflow/tutorials/grow-stars.md",
+      "beyond_automation": "All tiers: a useful project, a good README and a launch."
     },
     {
       "id": "public-sponsor",
@@ -127,7 +136,9 @@
       "needs": [
         "a payment method (the smallest tier is usually US$1)"
       ],
-      "image": "assets/badges/public-sponsor.png"
+      "image": "assets/badges/public-sponsor.png",
+      "tutorial": ".claude/skills/achievement-driven-workflow/tutorials/sponsor-someone.md",
+      "beyond_automation": "Sponsor a maintainer you depend on (from US$1)."
     },
     {
       "id": "finishing-touch",
@@ -232,5 +243,6 @@
     "script": "scripts/campaign.sh",
     "default_days": 7,
     "max_days": 30
-  }
+  },
+  "workflow_skill": ".claude/skills/achievement-driven-workflow/SKILL.md"
 }

@@ -70,12 +70,37 @@ expect 1 "campaign pair needs coauthor"  $g campaign init --pair 2 --dry-run
 expect 1 "campaign too long"             $g campaign init --days 31 --dry-run
 expect 1 "campaign unknown subcommand"   $g campaign launch --dry-run
 
+echo "progress and workflow skill"
+expect 0 "progress"                      $g progress octocat --dry-run
+contains "progress shows next tier"      "next: Silver"                 $g progress octocat --dry-run
+tmp="$(mktemp -d)"; printf '# rules\n' >"$tmp/AGENTS.md"
+expect 0 "install into a project"        $g install-workflow --project "$tmp" --yes
+expect 0 "skill copied"                  test -f "$tmp/.claude/skills/achievement-driven-workflow/SKILL.md"
+expect 0 "tutorials copied"              test -f "$tmp/.claude/skills/achievement-driven-workflow/tutorials/pair-with-a-friend.md"
+expect 0 "reinstall is idempotent"       $g install-workflow --project "$tmp" --yes
+expect 0 "AGENTS.md section added once"  bash -c "[ \$(grep -c '<!-- gau:achievement-driven-workflow -->' '$tmp/AGENTS.md') -eq 1 ]"
+expect 0 "global install (dry-run)"      env HOME="$tmp/home" $g install-workflow --dry-run
+expect 1 "install into missing folder"   $g install-workflow --project "$tmp/nope" --yes
+rm -rf "$tmp"
+
+echo "skills"
+for skill in .claude/skills/*/SKILL.md; do
+  expect 0 "frontmatter: $skill"         bash -c "head -1 '$skill' | grep -qx -- '---' && grep -q '^name: ' '$skill' && grep -q '^description: ' '$skill'"
+done
+# shellcheck disable=SC2016 # expanded by the inner bash
+expect 0 "tutorial links resolve" bash -c '
+  cd .claude/skills/achievement-driven-workflow &&
+  grep -oE "\(tutorials/[a-z-]+\.md\)" SKILL.md | tr -d "()" | sort -u | while read -r f; do test -f "$f" || { echo "missing $f"; exit 1; }; done'
+
 echo "catalog"
 expect 0 "achievements.json is valid"    jq -e '.achievements | length > 0' data/achievements.json
 expect 0 "every script in the catalog exists" \
   bash -c 'jq -r ".achievements[].script // empty" data/achievements.json | xargs -I{} test -x {}'
 expect 0 "every playbook in the catalog exists" \
   bash -c 'jq -r ".achievements[].playbook" data/achievements.json | sort -u | xargs -I{} test -f {}'
+
+expect 0 "every tutorial in the catalog exists" \
+  bash -c 'jq -r ".achievements[].tutorial // empty" data/achievements.json | sort -u | xargs -I{} test -f {}'
 
 printf '\n%s passed, %s failed\n' "$pass" "$fail"
 [[ $fail -eq 0 ]]

@@ -34,3 +34,6 @@ scripts/gau.sh yolo --repo YOUR_LOGIN/my-achievements --reviewer their-login
   one free personal account per person.
 - A branch protection rule that requires reviews will block the merge.
 - This PR also counts towards **Pull Shark**.
+
+Setting up a friend as reviewer, step by step:
+**[tutorial: pair with a friend → YOLO](../.claude/skills/achievement-driven-workflow/tutorials/pair-with-a-friend.md#part-5--yolo-with-a-friend)**.

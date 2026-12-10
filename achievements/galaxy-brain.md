@@ -29,3 +29,7 @@ test and post every answer.
 - Never asks friends to accept low-effort answers, and never uses extra
   accounts to ask and accept its own questions.
 - Prefers small, well-tested answers over many generic ones.
+
+## Full tutorial
+
+**[answer-questions](../.claude/skills/achievement-driven-workflow/tutorials/answer-questions.md)** — every step, in detail.

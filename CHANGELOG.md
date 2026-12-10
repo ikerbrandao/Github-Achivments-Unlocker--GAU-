@@ -2,6 +2,24 @@
 
 All notable changes to GAU are listed here. Dates are UTC.
 
+## [0.3.0] — 2026-12-10
+
+### Added
+- **Second skill: `achievement-driven-workflow`.** While the user builds their own
+  projects, the agent ships every real change as an issue and a pull request,
+  adds co-author trailers for people who paired (with consent), suggests upstream
+  fixes and Discussions — the honest road to Silver and Gold tiers.
+- **Step-by-step tutorials** for every achievement that needs other people:
+  pair with a friend (Pair Extraordinaire, YOLO), contribute to bigger projects
+  (Pull Shark), answer questions (Galaxy Brain), grow stars (Starstruck),
+  sponsor someone (Public Sponsor).
+- `scripts/gau.sh progress`: merged PRs, stars and accepted answers against the next tier.
+- `scripts/gau.sh install-workflow [--project PATH]`: installs the new skill globally
+  or into a project (with an `AGENTS.md` section for non-Claude agents).
+
+### Changed
+- README: "Max out every tier" table showing which path reaches each tier.
+
 ## [0.2.0] — 2026-12-10
 
 ### Added

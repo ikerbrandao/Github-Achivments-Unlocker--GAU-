@@ -24,3 +24,7 @@ and get repositories cleaned up and accounts flagged.
 
 > Starting point: star and contribute to **this** project. It is built to be
 > shared. 😉
+
+## Full tutorial
+
+**[grow-stars](../.claude/skills/achievement-driven-workflow/tutorials/grow-stars.md)** — every step, in detail.

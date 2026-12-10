@@ -8,6 +8,10 @@ read and follow [`.claude/skills/github-achievements/SKILL.md`](.claude/skills/g
 It works for any agent that can run shell commands (Claude Code, Codex,
 Cursor, Gemini CLI, Copilot agent mode, ...).
 
+When the user wants higher tiers from real work on their own projects, use
+[`.claude/skills/achievement-driven-workflow/SKILL.md`](.claude/skills/achievement-driven-workflow/SKILL.md)
+and its `tutorials/` (install it into their project with `scripts/gau.sh install-workflow`).
+
 When changing this repository:
 
 - Scripts are Bash and must pass `shellcheck -x scripts/*.sh tests/*.sh`.

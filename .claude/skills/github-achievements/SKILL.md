@@ -94,13 +94,30 @@ for work related to the repository's software project.
 
 Shortcut: `gau starter --repo OWNER/NAME --yes` (Quickdraw + YOLO + 2 PRs).
 
-### Guided (the user acts)
+### Guided (the user or other people act)
 
-| Achievement | What you do | Playbook |
+These need someone else. Each has a step-by-step tutorial in
+`.claude/skills/achievement-driven-workflow/tutorials/`: walk the user through it.
+
+| Achievement | What you do | Tutorial |
 |---|---|---|
-| 🧠 Galaxy Brain | find Q&A discussions they can answer; draft answers **for them to review and post** | `achievements/galaxy-brain.md` |
-| ⭐ Starstruck | improve the README/About of their best project; suggest where to share it | `achievements/starstruck.md` |
-| 💖 Public Sponsor | point them to https://github.com/sponsors/explore | `achievements/public-sponsor.md` |
+| 🧑‍🤝‍🧑 Pair Extraordinaire (beyond 10) · 🤠 YOLO with a reviewer | set up a friend as collaborator, pairing sessions, review suggestions | `pair-with-a-friend.md` |
+| 🦈 Pull Shark (beyond 16) | find issues in projects they use, guide fork → PR → merge | `contribute-to-bigger-projects.md` |
+| 🧠 Galaxy Brain | find Q&A discussions they can answer; draft answers **for them to review and post** | `answer-questions.md` |
+| ⭐ Starstruck | improve the README/About of their best project; plan a launch | `grow-stars.md` |
+| 💖 Public Sponsor | find maintainers of their dependencies on https://github.com/sponsors/explore | `sponsor-someone.md` |
+
+### Higher tiers from real work
+
+When the user asks to max out achievements, or the campaign is done, offer the
+**achievement-driven-workflow** skill: while they build their own projects, the
+agent ships every real change as an issue and a pull request. Install it with:
+
+```bash
+gau install-workflow                         # all projects (Claude Code)
+gau install-workflow --project PATH          # one project, plus AGENTS.md for other agents
+gau progress                                 # counts and next tier
+```
 
 Retired or secret badges: answer from `achievements/retired-and-secret.md`.
 
@@ -114,6 +131,9 @@ gau check LOGIN      # anyone
 Badges are computed asynchronously: missing right after a run is normal; check
 again in a few hours. If parsing fails, give the URL
 `https://github.com/LOGIN?tab=achievements`.
+
+`gau progress` shows the counts the API exposes (merged PRs, stars, accepted
+answers) and how far the next tier is.
 
 Finish with a table: achievement · what was done (issue/PR links) · status
 (✅ visible · ⏳ waiting · 📅 scheduled for day N · 🟡 needs the user · ❌ failed + why).

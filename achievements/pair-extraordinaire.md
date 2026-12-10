@@ -30,3 +30,9 @@ scripts/gau.sh pair-extraordinaire --repo YOUR_LOGIN/my-achievements --coauthor 
   (each of you co-authors the other's PR).
 - Never put someone in a trailer without asking them: their profile will show
   the contribution.
+
+## Beyond Bronze
+
+Silver (24) and Gold (48) come from real pairing. Step-by-step: pairing sessions,
+review suggestions, async co-authoring and a realistic pace —
+**[tutorial: pair with a friend](../.claude/skills/achievement-driven-workflow/tutorials/pair-with-a-friend.md)**.

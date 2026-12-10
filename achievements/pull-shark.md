@@ -35,3 +35,11 @@ PR anywhere on GitHub counts.
 
 - Merged PRs you already have count: check your profile first, you may need fewer.
 - The count is updated asynchronously; allow a few hours.
+
+## Beyond Bronze
+
+- Install the **[achievement-driven-workflow](../.claude/skills/achievement-driven-workflow/SKILL.md)**
+  skill: your agent ships every real change in your own projects as a pull request.
+- Contribute to projects you use:
+  **[tutorial: contribute to bigger projects](../.claude/skills/achievement-driven-workflow/tutorials/contribute-to-bigger-projects.md)**.
+- Track it: `scripts/gau.sh progress`.
