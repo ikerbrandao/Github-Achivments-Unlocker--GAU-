@@ -1,0 +1,21 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: ShellCheck
+        run: shellcheck -x scripts/*.sh tests/*.sh
+      - name: Smoke tests (dry-run, offline)
+        run: tests/smoke.sh
+        env:
+          NO_COLOR: "1"

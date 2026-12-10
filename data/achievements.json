@@ -1,0 +1,142 @@
+{
+  "$comment": "Catalog of GitHub profile achievements. GitHub publishes no official list; thresholds come from community sources listed in 'sources'. Status values: automated (a GAU script does it), guided (the agent walks you through it; a human must act), unavailable (cannot be earned today).",
+  "updated": "2026-12-10",
+  "achievements": [
+    {
+      "id": "quickdraw",
+      "name": "Quickdraw",
+      "how": "Close an issue or a pull request within 5 minutes of opening it.",
+      "tiers": null,
+      "status": "automated",
+      "script": "scripts/quickdraw.sh",
+      "playbook": "achievements/quickdraw.md",
+      "needs": []
+    },
+    {
+      "id": "yolo",
+      "name": "YOLO",
+      "how": "Merge a pull request without a code review.",
+      "tiers": null,
+      "status": "automated",
+      "script": "scripts/yolo.sh",
+      "playbook": "achievements/yolo.md",
+      "needs": ["optional: a collaborator to request a review from"]
+    },
+    {
+      "id": "pull-shark",
+      "name": "Pull Shark",
+      "how": "Have pull requests merged.",
+      "tiers": { "base": 2, "bronze": 16, "silver": 128, "gold": 1024 },
+      "status": "automated",
+      "script": "scripts/pull-shark.sh",
+      "automation_cap": 16,
+      "playbook": "achievements/pull-shark.md",
+      "needs": []
+    },
+    {
+      "id": "pair-extraordinaire",
+      "name": "Pair Extraordinaire",
+      "how": "Co-author a merged pull request (Co-authored-by trailer).",
+      "tiers": { "base": 1, "bronze": 10, "silver": 24, "gold": 48 },
+      "status": "automated",
+      "script": "scripts/pair-extraordinaire.sh",
+      "automation_cap": 10,
+      "playbook": "achievements/pair-extraordinaire.md",
+      "needs": ["a real collaborator who agrees to be credited"]
+    },
+    {
+      "id": "galaxy-brain",
+      "name": "Galaxy Brain",
+      "how": "Have answers marked as accepted in GitHub Discussions (Q&A categories).",
+      "tiers": { "base": 2, "bronze": 8, "silver": 16, "gold": 32 },
+      "status": "guided",
+      "playbook": "achievements/galaxy-brain.md",
+      "needs": ["answers you write and review yourself", "someone else accepting them"]
+    },
+    {
+      "id": "starstruck",
+      "name": "Starstruck",
+      "how": "Own a repository that reaches a number of stars.",
+      "tiers": { "base": 16, "bronze": 128, "silver": 512, "gold": 4096 },
+      "status": "guided",
+      "playbook": "achievements/starstruck.md",
+      "needs": ["a project people want to star"]
+    },
+    {
+      "id": "public-sponsor",
+      "name": "Public Sponsor",
+      "how": "Sponsor open source work through GitHub Sponsors.",
+      "tiers": null,
+      "status": "guided",
+      "playbook": "achievements/public-sponsor.md",
+      "needs": ["a payment method (the smallest tier is usually US$1)"]
+    },
+    {
+      "id": "finishing-touch",
+      "name": "Finishing Touch",
+      "how": "Author merged pull requests that improve GitHub's own UI quality.",
+      "tiers": { "base": 1, "bronze": 4, "silver": 16, "gold": 32 },
+      "status": "unavailable",
+      "playbook": "achievements/retired-and-secret.md",
+      "needs": ["access to GitHub's internal repositories"]
+    },
+    {
+      "id": "heart-on-your-sleeve",
+      "name": "Heart On Your Sleeve",
+      "how": "React to something on GitHub with a ❤️ emoji.",
+      "tiers": { "base": 1, "bronze": 16, "silver": 128, "gold": null },
+      "status": "unavailable",
+      "note": "Experimental. Disabled; briefly re-enabled by mistake on 2026-03-27 and removed again.",
+      "playbook": "achievements/retired-and-secret.md",
+      "needs": []
+    },
+    {
+      "id": "open-sourcerer",
+      "name": "Open Sourcerer",
+      "how": "Have pull requests merged in multiple public repositories.",
+      "tiers": { "base": 1, "bronze": 8, "silver": 16, "gold": 64 },
+      "status": "unavailable",
+      "note": "Experimental. Disabled; briefly re-enabled by mistake on 2026-03-27 and removed again.",
+      "playbook": "achievements/retired-and-secret.md",
+      "needs": []
+    },
+    {
+      "id": "arctic-code-vault-contributor",
+      "name": "Arctic Code Vault Contributor",
+      "how": "Contributed code to repositories in the 2020 GitHub Archive Program.",
+      "tiers": null,
+      "status": "unavailable",
+      "note": "Retired: one-time event.",
+      "playbook": "achievements/retired-and-secret.md",
+      "needs": []
+    },
+    {
+      "id": "mars-2020-contributor",
+      "name": "Mars 2020 Contributor",
+      "how": "Contributed to repositories used in the Mars 2020 Helicopter Mission.",
+      "tiers": null,
+      "status": "unavailable",
+      "note": "Retired: one-time event.",
+      "playbook": "achievements/retired-and-secret.md",
+      "needs": []
+    },
+    {
+      "id": "proxima",
+      "name": "Proxima Pioneer / Staffshipper / Staffuser",
+      "how": "GitHub staff working on the internal Proxima project.",
+      "tiers": null,
+      "status": "unavailable",
+      "note": "Internal, staff only.",
+      "playbook": "achievements/retired-and-secret.md",
+      "needs": []
+    }
+  ],
+  "sources": [
+    "https://github.com/Schweinepriester/github-profile-achievements",
+    "https://github.com/orgs/community/discussions/190842",
+    "https://github.com/orgs/community/discussions/19146",
+    "https://github.com/orgs/community/discussions/157912",
+    "https://githubcity.blog/github-achievements/",
+    "https://gh-achievements.vercel.app/achievements/"
+  ]
+}
