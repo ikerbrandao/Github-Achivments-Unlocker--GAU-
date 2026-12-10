@@ -10,21 +10,73 @@ safely and transparently. GAU is the toolkit; the work happens in a
 **target repository the user created for this** (for example
 `their-login/my-achievements`). Every action goes through the GitHub CLI (`gh`).
 
-## 0. Get the toolkit and the target
+## 0. Toolkit, setup path and target
 
-1. **Toolkit.** If `scripts/gau.sh` exists in the current directory, use it.
-   Otherwise clone GAU once (or update it) and use that copy:
-   ```bash
-   git clone --depth 1 https://github.com/ikerbrandao/Github-Achivments-Unlocker--GAU- ~/.gau/repo 2>/dev/null || git -C ~/.gau/repo pull --ff-only
-   ```
-   Then run every script as `~/.gau/repo/scripts/gau.sh ...` (shown below as `gau`).
-   Do **not** run playbooks against the GAU repository itself.
-2. **Target.** The user tells you the repository they created, as `OWNER/NAME`.
-   If they did not, ask. If the current directory is a clone of their target
-   repository, read it from `git remote get-url origin`. The owner must be the
-   account `gh` is signed in to; the scripts refuse anything else.
+### 0.1 Toolkit
 
-Pass `--repo OWNER/NAME` to every command. Read `data/achievements.json`
+If `scripts/gau.sh` exists in the current directory, use it. Otherwise clone
+GAU once (or update it) and use that copy:
+
+```bash
+git clone --depth 1 https://github.com/ikerbrandao/Github-Achivments-Unlocker--GAU- ~/.gau/repo 2>/dev/null || git -C ~/.gau/repo pull --ff-only
+```
+
+Run every script as `~/.gau/repo/scripts/gau.sh ...` (shown below as `gau`).
+Never run playbooks against the GAU repository itself.
+
+### 0.2 Pick the setup path
+
+```bash
+gau setup --check        # read-only; the exit code tells you the path
+```
+
+| Exit code | Meaning | Path |
+|---|---|---|
+| `0` | GitHub CLI installed and signed in | **Quick path** (0.3) |
+| `2` | GitHub CLI not installed | **Manual path** (0.4) |
+| `3` | installed, not signed in | **Manual path** (0.4), from step 2 |
+
+### 0.3 Quick path: the GitHub CLI is ready
+
+You do everything. The target is the repository the user named, as
+`OWNER/NAME` or `NAME`; if they named none, use `my-achievements` on their
+account. If the current directory is a clone of their target, read it from
+`git remote get-url origin`.
+
+Tell the user, in one message, that you will create the **public** repository
+`<login>/<name>` with a README if it does not exist, and wait for a yes. Then:
+
+```bash
+gau setup --repo NAME --yes
+```
+
+It creates the repository only if it is missing, and never touches an existing
+one beyond reading it.
+
+### 0.4 Manual path: the GitHub CLI is missing or signed out
+
+The user has to sign in themselves: the login happens in their browser and
+must stay theirs. Walk them through it, one step at a time, and wait for each:
+
+1. **Install** (offer to run it for them if they agree; it may ask for their password):
+   - macOS: `brew install gh`
+   - Windows: `winget install --id GitHub.cli`, and use GAU from WSL or Git Bash
+   - Debian/Ubuntu: `sudo apt install gh`
+   - other systems: https://github.com/cli/cli#installation
+2. **Sign in** — ask the user to run it in their own terminal:
+   `gh auth login --scopes repo`, then choose *GitHub.com*, *HTTPS* and
+   *Login with a web browser*, and enter the code shown in the browser.
+3. **Check**: `gh auth status` must say "Logged in to github.com".
+4. Continue with the quick path (0.3). If the user prefers, they can create the
+   repository on https://github.com/new (public, with a README) and give you
+   its name.
+
+Never ask for a token or password, and never paste one into a command.
+
+### 0.5 Every command after this
+
+Pass `--repo OWNER/NAME` to every command. The owner must be the signed-in
+account; the scripts refuse anything else. Read `data/achievements.json`
 (catalog) and the playbook `achievements/<id>.md` before running it.
 
 ## 1. Preflight (always first)
@@ -37,8 +89,8 @@ Read-only. Fix what it reports before going on:
 
 | Problem | Tell the user |
 |---|---|
-| `gh` missing | install it from https://cli.github.com |
-| not authenticated / no `repo` scope | run `gh auth login --scopes repo` (interactive, they run it) |
+| `gh` missing or signed out | follow the manual path (0.4) |
+| no `repo` scope | ask the user to run `gh auth refresh --scopes repo` |
 | default branch protected | allow merges without review, or use another repository |
 
 Remind the user once that **Settings → Public profile → Show Achievements on

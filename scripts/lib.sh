@@ -4,8 +4,8 @@
 
 set -euo pipefail
 
-GAU_VERSION="0.4.0"
-GAU_DEFAULT_REPO="gau-playground"
+GAU_VERSION="0.5.0"
+GAU_DEFAULT_REPO="my-achievements"
 GAU_MARKER_DIR=".gau"
 
 # ---------- output ----------------------------------------------------------
@@ -64,7 +64,7 @@ parse_common_flags() {
 common_flags_help() {
   cat <<'EOF'
 Common flags:
-  --repo REPO     your target repository, NAME or OWNER/NAME (default: gau-playground;
+  --repo REPO     your target repository, NAME or OWNER/NAME (default: my-achievements;
                   created if it does not exist)
   --private       create the target as private if missing (public counts more reliably)
   --sleep N       seconds to wait between write calls (default: 3)

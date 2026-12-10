@@ -37,6 +37,25 @@ expect 0 "pair by email"                 $g pair-extraordinaire --coauthor "Ana 
 expect 0 "starter"                       $g starter --dry-run
 expect 0 "preflight"                     $g preflight --dry-run
 
+echo "setup"
+expect 0 "setup (dry-run)"               $g setup --dry-run
+contains "setup default repo"            "your-login/my-achievements"   $g setup --dry-run
+fake="$(mktemp -d)"
+printf '#!/bin/sh\nexit 1\n' >"$fake/gh"; chmod +x "$fake/gh"
+expect_code() { # expect_code <code> <description> <command...>
+  local want="$1" desc="$2"; shift 2
+  "$@" >/dev/null 2>&1; local code=$?
+  if [[ $code -eq $want ]]; then printf '  ok    %s\n' "$desc"; pass=$((pass + 1))
+  else printf '  FAIL  %s (exit %s, wanted %s)\n' "$desc" "$code" "$want"; fail=$((fail + 1)); fi
+}
+expect_code 3 "setup: gh not signed in -> 3" env PATH="$fake:$PATH" scripts/setup.sh
+expect_code 3 "setup --check checks login even with --dry-run" env PATH="$fake:$PATH" scripts/setup.sh --check --dry-run
+mkdir -p "$fake/nogh"
+for c in bash dirname cat tr sed grep awk date git; do ln -s "$(command -v "$c")" "$fake/nogh/$c"; done
+expect_code 2 "setup: gh missing -> 2"       env PATH="$fake/nogh" "$(command -v bash)" scripts/setup.sh
+expect_code 2 "setup --check: gh missing -> 2" env PATH="$fake/nogh" "$(command -v bash)" scripts/setup.sh --check
+rm -rf "$fake"
+
 echo "what the calls look like"
 contains "quickdraw closes the issue"    "state=closed"                 $g quickdraw --dry-run
 contains "yolo merges"                   "/merge -f merge_method=squash" $g yolo --dry-run

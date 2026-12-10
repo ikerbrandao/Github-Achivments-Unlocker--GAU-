@@ -2,6 +2,19 @@
 
 All notable changes to GAU are listed here. Dates are UTC.
 
+## [0.5.0] — 2026-12-10
+
+### Added
+- `scripts/gau.sh setup`: checks git, the GitHub CLI and the login, then creates the
+  target repository (`my-achievements` by default) if it does not exist. `--check`
+  only reports which setup path applies (exit 0 quick, 2 CLI missing, 3 signed out).
+
+### Changed
+- Two setup paths, in the README and in the skill: the quick path (GitHub CLI already
+  signed in: paste one prompt, the agent creates the repository and the campaign) and
+  the manual path (install and sign in to the CLI once, then the same prompt).
+- Default target repository renamed from `gau-playground` to `my-achievements`.
+
 ## [0.4.0] — 2026-12-10
 
 ### Added

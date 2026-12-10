@@ -14,6 +14,7 @@ GAU — GitHub Achievements Unlocker
 Usage: scripts/gau.sh <command> [flags]
 
 Commands:
+  setup                 check tools and login, create the target repo if missing
   preflight             read-only checks (tools, auth, target repo)
   quickdraw             close an issue within 5 minutes        -> Quickdraw
   yolo                  merge a PR without review              -> YOLO
@@ -32,7 +33,7 @@ EOF
 
 cmd="${1:-}"; [[ $# -gt 0 ]] && shift
 case "$cmd" in
-  preflight|quickdraw|yolo|pull-shark|pair-extraordinaire|check|campaign|progress|install-workflow|maintain)
+  setup|preflight|quickdraw|yolo|pull-shark|pair-extraordinaire|check|campaign|progress|install-workflow|maintain)
     exec "$here/$cmd.sh" "$@" ;;
   starter)
     "$here/preflight.sh" "$@"

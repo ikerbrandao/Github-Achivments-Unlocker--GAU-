@@ -1,7 +1,7 @@
 # GAU: GitHub Achievements Unlocker
 
-GAU is a toolkit for AI coding agents. You create a repository, paste a prompt
-into your agent, and it works through GitHub's achievements on your account:
+GAU is a toolkit for AI coding agents. You paste a prompt into your agent, and
+it works through GitHub's achievements on your account:
 the quick ones in a few days, the higher tiers through real pull requests in
 the projects you already have.
 
@@ -20,10 +20,12 @@ shell commands. [Leia em português](README.pt-BR.md).
 
 ## How it works
 
-1. You create an empty repository on your account, for example `you/my-achievements`.
-2. You paste one of the prompts below into your agent.
-3. The agent clones GAU to `~/.gau/repo`, reads its skill, and works in your
-   repository: a little every day for a week.
+1. You paste a prompt into your agent.
+2. The agent clones GAU to `~/.gau/repo` and gets a repository ready on your
+   account. If you use the GitHub CLI, it creates `my-achievements` for you;
+   otherwise you set up the CLI once and it continues from there.
+3. It works in that repository a little every day for a week, then helps you
+   with the higher tiers in your own projects.
 
 GAU only writes to repositories you own, and every issue and pull request it
 opens says that GAU made it.
@@ -67,33 +69,93 @@ with thresholds and sources, is in [data/achievements.json](data/achievements.js
 
 ## Getting started
 
-You need the [GitHub CLI](https://cli.github.com), `git`, `bash` and `curl` on
-macOS, Linux or WSL. Sign in once:
+There are two ways in. To see which one is yours, run:
 
 ```bash
-gh auth login --scopes repo
+gh auth status
 ```
 
-Then [create a repository](https://github.com/new): public, with a README. Copy
-a prompt, replace `YOUR_LOGIN/my-achievements` with your repository, and paste
-it into your agent from any folder.
+If it says you are logged in to github.com, take the quick path. If the
+command is not found or you are not logged in, take the manual path once;
+from then on, the quick path works for you too.
 
-**A seven-day campaign.** Start here.
+### Quick path: you already use the GitHub CLI
+
+Copy this prompt into your agent, from any folder. There is nothing to edit:
+the agent creates a public repository called `my-achievements` on your account,
+or uses it if it already exists. To use another name, change it in the prompt.
 
 ```text
 Use GAU (https://github.com/ikerbrandao/Github-Achivments-Unlocker--GAU-) as your toolkit:
 clone it to ~/.gau/repo and follow .claude/skills/github-achievements/SKILL.md.
-My target repository is YOUR_LOGIN/my-achievements.
-Run the preflight, then set up a 7-day campaign with every achievement GAU automates.
-Show me the plan and wait for my yes. Run today's share, then schedule the next days
-with your scheduler if you have one, or give me the crontab line.
+I already use the GitHub CLI. Create a public repository called my-achievements on my
+account, or use it if it already exists. Then set up a 7-day campaign with every
+achievement GAU automates. Show me the plan and wait for my yes before creating anything.
+Run today's share, then schedule the next days with your scheduler if you have one,
+or give me the crontab line.
 ```
+
+What the agent does, in order:
+
+1. Clones GAU to `~/.gau/repo`.
+2. Runs `gau.sh setup --check` to confirm the GitHub CLI is installed and signed in.
+3. Shows you the plan: repository, achievements, pull requests per day.
+4. After your yes, creates the repository if needed and saves the campaign plan in it.
+5. Runs today's share and schedules the rest of the week.
+
+### Manual path: first time with the GitHub CLI
+
+Do this once.
+
+1. Install the GitHub CLI.
+
+   | System | Command |
+   | --- | --- |
+   | macOS | `brew install gh` |
+   | Windows | `winget install --id GitHub.cli`, then use GAU from WSL or Git Bash |
+   | Debian, Ubuntu | `sudo apt install gh` |
+   | Others | [installation guide](https://github.com/cli/cli#installation) |
+
+2. Sign in. Choose GitHub.com, HTTPS and "Login with a web browser", then enter
+   the code it shows you in the browser.
+
+   ```bash
+   gh auth login --scopes repo
+   ```
+
+3. Check that it worked. It should say you are logged in to github.com.
+
+   ```bash
+   gh auth status
+   ```
+
+4. Paste the quick path prompt above.
+
+If you prefer to create the repository yourself, do it on
+[github.com/new](https://github.com/new) (public, with a README) and add
+"My target repository is YOUR_LOGIN/NAME." to the prompt.
+
+Rather have your agent walk you through these steps? Paste this instead. It
+installs what is missing if you allow it, and tells you when to sign in; the
+login itself stays in your browser.
+
+```text
+I want to use GAU (https://github.com/ikerbrandao/Github-Achivments-Unlocker--GAU-) but
+the GitHub CLI is not set up on this machine. Clone GAU to ~/.gau/repo, read
+.claude/skills/github-achievements/SKILL.md and walk me through the manual setup path,
+one step at a time. I will sign in myself when you tell me to. Then continue with the
+quick path and a 7-day campaign on a repository called my-achievements.
+```
+
+### More prompts
+
+These assume either path is done.
 
 <details>
 <summary>Continue the campaign by hand, once a day</summary>
 
 ```text
-Continue my GAU campaign on YOUR_LOGIN/my-achievements (toolkit in ~/.gau/repo):
+Continue my GAU campaign on my-achievements (toolkit in ~/.gau/repo):
 run "campaign next", then show me "campaign status".
 ```
 </details>
@@ -104,7 +166,7 @@ run "campaign next", then show me "campaign status".
 ```text
 Use GAU (https://github.com/ikerbrandao/Github-Achivments-Unlocker--GAU-): clone it to
 ~/.gau/repo and follow .claude/skills/github-achievements/SKILL.md.
-On YOUR_LOGIN/my-achievements, run the starter pack now: Quickdraw, YOLO and the
+On my repository my-achievements, run the starter pack now: Quickdraw, YOLO and the
 base tier of Pull Shark. Dry-run first and wait for my yes.
 ```
 </details>
@@ -123,7 +185,7 @@ what it finds. After I approve, open one pull request per fix, at most 10 today.
 
 ```text
 Use GAU (toolkit in ~/.gau/repo, skill .claude/skills/github-achievements/SKILL.md).
-Add Pair Extraordinaire to my campaign on YOUR_LOGIN/my-achievements, 10 PRs over 7 days.
+Add Pair Extraordinaire to my campaign on my-achievements, 10 PRs over 7 days.
 My co-author is @FRIEND_LOGIN and they agreed to be credited.
 ```
 </details>
@@ -155,7 +217,7 @@ and draft answers for me to review. Do not post anything.
 
 ```text
 Use GAU's github-achievements skill: show my campaign status on
-YOUR_LOGIN/my-achievements, my progress toward the next tiers, and which
+my-achievements, my progress toward the next tiers, and which
 achievements my profile already shows.
 ```
 </details>
@@ -245,6 +307,7 @@ achievements/                                one playbook per achievement
 assets/badges/                               badge artwork
 data/achievements.json                       catalog
 scripts/gau.sh                               entry point for every command
+scripts/setup.sh                             checks the GitHub CLI, creates the target repository
 scripts/campaign.sh                          multi-day plans
 scripts/maintain.sh                          maintenance sweep
 tests/smoke.sh                               offline tests (dry-run)
